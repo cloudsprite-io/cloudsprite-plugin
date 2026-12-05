@@ -49,7 +49,7 @@ can do:
 
 | Suffix | Effect | Example |
 |-|-|-|
-| `_read` | Reads only | `datasets_read`, `notebooks_read`, `scripts_read`, `tags_read` |
+| `_read` | Reads only | `datasets_read`, `notebooks_read`, `cloudscripts_read`, `tags_read` |
 | `_write` | Creates or changes data | `datasets_write`, `tags_write`, `notebooks_write` |
 | `_delete` | Destructive; needs `confirm_name` | `datasets_delete`, `notebooks_delete` |
 
@@ -62,7 +62,8 @@ action; a call with wrong arguments returns the expected ones.
 | Parameters, tags, traces, provenance for one dataset | `get_dataset` |
 | Trace shape (range, points, min/max/mean) | `get_trace_summary` |
 | Notebooks in the project | `notebooks_read` (`list_notebooks`, `get_notebook_bootstrap`) |
-| Saved scripts | `scripts_read` (`list_scripts`, `get_script`) |
+| Saved scripts (CloudScripts) | `cloudscripts_read` (`list_scripts`, `get_script`) |
+| Notes on datasets and notebooks | `journals_read`; `journals_write` / `journals_delete` to change notes the assistant wrote |
 | Anything else in the SDK catalog | `use_sdk_read` (reads), `use_sdk_write` (writes) |
 | Upload a file into a dataset | `upload_datafile` |
 
@@ -85,8 +86,7 @@ yourself. CloudSprite checks the user's role on every call; do not call REST
 | Python SDK method signature, fields, permission | `search_sdk` |
 
 Prefer these over guessing field names. If `search_knowledge` is missing,
-say the docs index is not live yet. `read_journal` reads dataset and
-notebook notes.
+say the docs index is not live yet.
 
 ## 5. Feedback
 

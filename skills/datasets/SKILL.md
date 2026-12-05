@@ -19,9 +19,9 @@ every call, so a permission error is real: relay it, do not work around it.
 
 | Effect | Tools |
 |-|-|
-| Read | `datasets_read`, `tags_read`, `parameters_read`, `notebooks_read`, `search_read`, `get_dataset`, `get_trace_summary` |
-| Write (create or change) | `datasets_write`, `tags_write`, `parameters_write`, `notebooks_write` |
-| Delete (destructive) | `datasets_delete`, `tags_delete`, `parameters_delete`, `notebooks_delete` |
+| Read | `datasets_read`, `tags_read`, `parameters_read`, `notebooks_read`, `journals_read`, `search_read`, `get_dataset`, `get_trace_summary` |
+| Write (create or change) | `datasets_write`, `tags_write`, `parameters_write`, `notebooks_write`, `journals_write` |
+| Delete (destructive) | `datasets_delete`, `tags_delete`, `parameters_delete`, `notebooks_delete`, `journals_delete` |
 
 Resource tools take `action` plus `args`. Check which filters an action
 accepts with `inspect_sdk` before relying on one; a call with wrong arguments
@@ -67,7 +67,7 @@ This plugin can write. Changes run as the signed-in user.
    - tag a dataset: `tags_write` `add_tag_to_dataset` (`create_tag` first if it does not exist)
    - set or add a parameter value: `datasets_write` `create_parameter_value`
    - edit title/description: `datasets_write` `update_dataset`
-   - add a note: `datasets_write` `create_dataset_note`
+   - add or edit a journal note: `journals_write` (`create_dataset_note`, `create_notebook_note`, `update_dataset_note`, `update_notebook_note`). Notes are recorded as written by the assistant on the user's behalf; notes a person typed can only be changed in the app
    - create or change a notebook: `notebooks_write`
 4. **Report** what changed, with ids, and any failures. Do not retry a denied
    write as someone else.
@@ -78,7 +78,7 @@ them destructive. Quote the old and new values before applying them.
 ## Deleting (destructive)
 
 `*_delete` tools (`datasets_delete`, `tags_delete`, `parameters_delete`,
-`notebooks_delete`; actions such as `delete_dataset`, `delete_parameter_value`,
+`notebooks_delete`, `journals_delete`; actions such as `delete_dataset`, `delete_parameter_value`,
 `delete_tag`, `remove_tag_from_dataset`, `delete_notebook`) require `confirm_name`: the exact
 current title or slug of the item, **typed by the user**.
 
