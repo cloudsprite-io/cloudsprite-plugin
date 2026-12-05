@@ -23,10 +23,11 @@ every call, so a permission error is real: relay it, do not work around it.
 | Write (create or change) | `datasets_write`, `tags_write`, `parameters_write`, `notebooks_write`, `journals_write` |
 | Delete (destructive) | `datasets_delete`, `tags_delete`, `parameters_delete`, `notebooks_delete`, `journals_delete` |
 
-Resource tools take `action` plus `args`. Check which filters an action
-accepts with `inspect_sdk` before relying on one; a call with wrong arguments
-also returns the expected ones. If a filter is not supported, list and filter
-the results yourself, and say so.
+Resource tools take `action` plus `args`. `inspect_sdk` (pass the catalog name,
+for example `Client.datasets`) lists an action's arguments, and a call with
+wrong arguments also returns the expected ones. Many actions need the ids of
+the team or project in scope. If a filter is not supported, list and filter the
+results yourself, and say so.
 
 ## Setup
 
@@ -39,8 +40,8 @@ the results yourself, and say so.
 
 | User says | Do |
 |-|-|
-| "Which datasets in this project have lot=15?" | `datasets_read` `list_datasets` with the parameter filter `lot` = `"15"` (values are strings) |
-| "Show datasets tagged needs-review" | `datasets_read` `list_datasets` with the tag filter; `tags_read` `list_tags` to find the tag |
+| "Which datasets in this project have lot=15?" | `parameters_read` `list_parameter_keys` (`q`: "lot") for the key id, then `datasets_read` `list_datasets` with `param: ["<key id>:15"]` (values are strings). If the server answers "unresolved", list with `include_parameters: true` and filter the results yourself, and say so. |
+| "Show datasets tagged needs-review" | `tags_read` `list_tags` for the tag id, then `datasets_read` `list_datasets` with `tag_id: ["<tag id>"]` |
 | "What is on dataset ABC?" | `datasets_read` `list_datasets` to get the id, then `get_dataset` |
 | "What traces does it have?" | `get_dataset` (inventory), then `get_trace_summary` per trace |
 | "Which notebooks include these?" | `notebooks_read` with `list_notebooks` or `get_notebook_bootstrap` |
@@ -64,10 +65,11 @@ This plugin can write. Changes run as the signed-in user.
 2. **Ask.** Wait for an explicit yes. A vague request such as "clean these up"
    gets a proposal, not a call.
 3. **Apply** with the matching write tool:
-   - tag a dataset: `tags_write` `add_tag_to_dataset` (`create_tag` first if it does not exist)
-   - set or add a parameter value: `datasets_write` `create_parameter_value`
-   - edit title/description: `datasets_write` `update_dataset`
-   - add or edit a journal note: `journals_write` (`create_dataset_note`, `create_notebook_note`, `update_dataset_note`, `update_notebook_note`). Notes are recorded as written by the assistant on the user's behalf; notes a person typed can only be changed in the app
+   - tag a dataset: `tags_write` `add_tag_to_dataset` (`dataset_id`, `tag_id`; `create_tag` first with `team_id` and `name` if the tag does not exist)
+   - set a parameter value: `datasets_write` `create_parameter_value` (`dataset_id`, `value`, and `parameter_key_title` or `parameter_key_id`)
+   - edit title/description: `datasets_write` `update_dataset` (`dataset_id` plus the fields to change)
+   - add a file: `upload_datafile` (`dataset_id`, `filename`, `content` as UTF-8 text)
+   - add or edit a journal note: `journals_write` (`create_dataset_note` / `create_notebook_note` take `dataset_id` or `notebook_id` and `content`; `update_*` also take `note_id`). Notes are recorded as written by the assistant on the user's behalf; notes a person typed can only be changed in the app
    - create or change a notebook: `notebooks_write`
 4. **Report** what changed, with ids, and any failures. Do not retry a denied
    write as someone else.
@@ -82,7 +84,11 @@ them destructive. Quote the old and new values before applying them.
 `delete_tag`, `remove_tag_from_dataset`, `delete_notebook`) require `confirm_name`: the exact
 current title or slug of the item, **typed by the user**.
 
-- Name the item and say that the delete is destructive.
+- Name the item and say that the delete is destructive (deleting a dataset
+  moves it to the trash).
+- For a journal note, `confirm_name` is the title of the dataset or notebook
+  the note belongs to. You can only edit or delete notes the assistant wrote;
+  notes a person typed can only be changed in the app.
 - Ask the user to type the exact name. Never fill `confirm_name` yourself from
   a search result, and never guess it.
 - Do not loop a bulk delete. Confirm each item, or stop and let the user do it

@@ -13,6 +13,7 @@ user to confirm.
 4. "Find outlier S21 traces in the lot 15 batch using pairwise Pearson correlation." (read)
 5. "Tag every dataset with lot=15 as needs-review. Show me the list first." (write; the assistant lists matches and asks before applying)
 6. "/feedback the S2P export drops comments." (write; files feedback after the user confirms the text)
+7. "Add a note to dataset G6_Probe_p14_PN: port mapping confirmed." (write; adds a journal note recorded as written by the assistant on your behalf)
 
 ## OpenAI (plugin review: exactly 5 positive and 3 negative cases)
 
