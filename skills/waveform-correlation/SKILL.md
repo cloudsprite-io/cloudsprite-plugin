@@ -91,8 +91,9 @@ If **every** trace flags as an outlier, σ is too tight — say so.
    Raw arrays are available only if the user asks (`get_trace_data`), and they
    go to their AI provider. Prefer local files.
 6. To save the average or an outlier notebook, say what you would create
-   (names, parameters, which traces). Only after the user says yes, upload with
-   `upload_datafile` or create the notebook with `notebooks_write`. Never
+   (names, parameters, which traces). Only after the user says yes, create the dataset with
+   `datasets_write` (`create_dataset`), upload the file with `upload_datafile`,
+   or create the notebook with `notebooks_write`. Never
    delete or overwrite existing datasets as part of QC.
 
 ## Minimum checks

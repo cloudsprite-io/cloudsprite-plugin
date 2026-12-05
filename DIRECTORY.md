@@ -27,12 +27,12 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Support | support@cloudsprite.io |
 | Privacy contact | privacy@cloudsprite.io |
 | Author | CloudSprite (Brushfield Ventures LLC d/b/a CloudSprite) |
-| Short description | Talk to CloudSprite as the signed-in user: search datasets and docs, set org/team/project scope, and file product feedback. |
+| Short description | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. |
 | Category | Test and measurement / RF / signal integrity |
 
 ### Long description (paste)
 
-CloudSprite is a measurement-data platform for RF and signal-integrity work. This plugin connects Claude to the customer's CloudSprite account over remote MCP (Streamable HTTP). After OAuth, the model can search datasets, traces (summaries only), notebooks, and scripts in the bound org/team/project; search product docs and the Python SDK catalog; run mixed-mode and waveform-QC skills; and file confidential product feedback.
+CloudSprite is a measurement-data platform for RF and signal-integrity work. This plugin connects Claude to the customer's CloudSprite account over remote MCP (Streamable HTTP). After OAuth, the model can search datasets, traces (summaries by default, raw data when asked), notebooks, and scripts in the bound org/team/project; search product docs and the Python SDK catalog; run mixed-mode and waveform-QC skills; and file confidential product feedback.
 
 The connector reads and writes. It can read datasets, traces, notebooks and scripts, and it can create or change data the signed-in user has permission to change (dataset parameters, tags, notebooks, uploaded files) and file product feedback. Destructive actions ask the user to confirm first, and CloudSprite enforces the user's role on every call. Results are sent to the user's AI provider as part of the conversation. There are no API keys or tracker tokens in the repository. OAuth tokens stay in the client.
 
@@ -98,7 +98,7 @@ python3 scripts/generate-plugin-index.py --check
 ```json
 {
   "name": "cloudsprite",
-  "description": "Talk to CloudSprite as the signed-in user: search datasets and docs, set org/team/project scope, and file product feedback.",
+  "description": "Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback.",
   "source": {
     "source": "url",
     "url": "https://github.com/cloudsprite-io/cloudsprite-plugin.git",

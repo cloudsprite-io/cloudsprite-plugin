@@ -3,7 +3,7 @@
   "name": "cloudsprite",
   "displayName": "CloudSprite",
   "version": "0.1.4",
-  "description": "Talk to CloudSprite as the signed-in user: search datasets and docs, set org/team/project scope, and file product feedback.",
+  "description": "Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback.",
   "author": {
     "name": "CloudSprite",
     "url": "https://cloudsprite.io"

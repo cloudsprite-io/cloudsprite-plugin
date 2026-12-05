@@ -77,8 +77,9 @@ them destructive. Quote the old and new values before applying them.
 
 ## Deleting (destructive)
 
-`*_delete` tools (`delete_dataset`, `delete_parameter_value`, `delete_tag`,
-`remove_tag_from_dataset`, `delete_notebook`) require `confirm_name`: the exact
+`*_delete` tools (`datasets_delete`, `tags_delete`, `parameters_delete`,
+`notebooks_delete`; actions such as `delete_dataset`, `delete_parameter_value`,
+`delete_tag`, `remove_tag_from_dataset`, `delete_notebook`) require `confirm_name`: the exact
 current title or slug of the item, **typed by the user**.
 
 - Name the item and say that the delete is destructive.

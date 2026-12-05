@@ -2,7 +2,8 @@
 name: platform-howtos
 description: >
   How to use CloudSprite from this plugin: sign in, set org/team/project
-  scope, search datasets and product docs, and file feedback. Use when the
+  scope, search and change datasets (writes are shown first; deletes need
+  typed confirmation), search product docs, and file feedback. Use when the
   user is new to the plugin, asks how CloudSprite works, or hits auth/scope
   errors.
 ---
