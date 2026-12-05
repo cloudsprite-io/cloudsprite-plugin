@@ -1,76 +1,101 @@
 ---
 name: datasets
 description: >
-  Query CloudSprite datasets, parameters, tags, and notebook membership
-  through MCP read tools. Use when the user asks which datasets match a
-  parameter or tag, what is on a dataset, or which notebooks contain a
-  trace. Read-only — do not modify data.
+  Find and manage CloudSprite datasets, parameters, tags, and notebook
+  membership through the CloudSprite MCP tools. Use when the user asks which
+  datasets match a parameter or tag, what is on a dataset, which notebooks
+  contain a trace, or wants to tag, edit, or delete datasets. Reads run
+  directly; writes are shown first, and deletes need typed confirmation.
 ---
 
-# CloudSprite datasets (read)
+# CloudSprite datasets
 
-Find and describe datasets in the signed-in user's current project.
-Execute **MCP read tools** — do not generate scripts, do not call the
-REST API with a token, and do not modify parameters, tags, or notebooks.
+Find, describe, and (when asked) change datasets in the signed-in user's
+current project. Call the **MCP tools** directly. Do not generate scripts and
+do not call the REST API with a token. CloudSprite applies the user's role to
+every call, so a permission error is real: relay it, do not work around it.
+
+## Which tools read and which write
+
+| Effect | Tools |
+|-|-|
+| Read | `datasets_read`, `tags_read`, `parameters_read`, `notebooks_read`, `search_read`, `get_dataset`, `get_trace_summary` |
+| Write (create or change) | `datasets_write`, `tags_write`, `parameters_write`, `notebooks_write` |
+| Delete (destructive) | `datasets_delete`, `tags_delete`, `parameters_delete`, `notebooks_delete` |
+
+Resource tools take `action` plus `args`. Check which filters an action
+accepts with `inspect_sdk` before relying on one; a call with wrong arguments
+also returns the expected ones. If a filter is not supported, list and filter
+the results yourself, and say so.
 
 ## Setup
 
-1. Confirm MCP is connected. If not, tell the user to finish OAuth.
-2. `get_scope` (or `whoami`). If team/project is unset, `list_teams` /
+1. Confirm MCP is connected. If not, tell the user to finish sign-in.
+2. `get_scope` (or `whoami`). If team/project is unset, use `list_teams` /
    `list_projects` and `set_scope` with their choice.
 3. Then search.
 
-## Finding datasets
-
-Map natural language to `search_datasets`. Typical filters:
-
-- Name glob or substring
-- Parameter predicates (values are strings — `lot=15` means `"15"`, not `15`)
-- Tags
-- Source / file type when the tool supports it
-
-Examples:
+## Finding datasets (read)
 
 | User says | Do |
 |-|-|
-| "Which datasets in this project have lot=15?" | `search_datasets` with parameter `lot` = `"15"` |
-| "Show datasets tagged needs-review" | `search_datasets` by tag |
-| "What is on dataset ABC?" | `search_datasets` to get the id, then `get_dataset` |
-| "What traces does it have?" | `get_dataset` (inventory) then `get_trace_summary` per trace |
-| "Which notebooks include these?" | `list_notebooks` / `get_notebook` |
+| "Which datasets in this project have lot=15?" | `datasets_read` `list_datasets` with the parameter filter `lot` = `"15"` (values are strings) |
+| "Show datasets tagged needs-review" | `datasets_read` `list_datasets` with the tag filter; `tags_read` `list_tags` to find the tag |
+| "What is on dataset ABC?" | `datasets_read` `list_datasets` to get the id, then `get_dataset` |
+| "What traces does it have?" | `get_dataset` (inventory), then `get_trace_summary` per trace |
+| "Which notebooks include these?" | `notebooks_read` with `list_notebooks` or `get_notebook_bootstrap` |
+| "Find traces named S21" | `search_read` with `search_traces` |
 
-Always name the **project** you searched and how many rows matched. If
-the list is long, summarize and offer to narrow.
+Always name the **project** you searched and how many rows matched. If the
+list is long, summarize and offer to narrow.
 
-## One dataset
+`get_dataset` returns parameters, tags, trace inventory, and provenance. For
+numeric shape (x-range, point count, min/max/mean) call `get_trace_summary`.
+Do not fetch or paste raw sample arrays unless the user asks for them
+(`get_trace_data`).
 
-`get_dataset` returns parameters, tags, trace inventory, and provenance
-(source type, producing run). Use it before answering "what's on this
-file."
+## Changing data (write)
 
-For numeric shape (x-range, point count, min/max/mean, resonances) call
-`get_trace_summary`. **Do not** fetch or paste raw sample arrays.
+This plugin can write. Changes run as the signed-in user.
 
-## Notebooks (read)
+1. **Show first.** Run the read that finds the target datasets, list them
+   (name + id), and say exactly what will change (for example "add tag
+   `needs-review` to 12 datasets").
+2. **Ask.** Wait for an explicit yes. A vague request such as "clean these up"
+   gets a proposal, not a call.
+3. **Apply** with the matching write tool:
+   - tag a dataset: `tags_write` `add_tag_to_dataset` (`create_tag` first if it does not exist)
+   - set or add a parameter value: `datasets_write` `create_parameter_value`
+   - edit title/description: `datasets_write` `update_dataset`
+   - add a note: `datasets_write` `create_dataset_note`
+   - create or change a notebook: `notebooks_write`
+4. **Report** what changed, with ids, and any failures. Do not retry a denied
+   write as someone else.
 
-`list_notebooks` / `get_notebook` show membership and graph contents.
-Do not create notebooks or bulk-add traces — those are writes, and this
-plugin's MCP is read-only.
+`update_*` and other PUT/PATCH writes overwrite what is there, and clients mark
+them destructive. Quote the old and new values before applying them.
+
+## Deleting (destructive)
+
+`*_delete` tools (`delete_dataset`, `delete_parameter_value`, `delete_tag`,
+`remove_tag_from_dataset`, `delete_notebook`) require `confirm_name`: the exact
+current title or slug of the item, **typed by the user**.
+
+- Name the item and say that the delete is destructive.
+- Ask the user to type the exact name. Never fill `confirm_name` yourself from
+  a search result, and never guess it.
+- Do not loop a bulk delete. Confirm each item, or stop and let the user do it
+  in the CloudSprite app.
 
 ## What you must not do
 
-- Add, update, or delete parameters
-- Create or apply tags
-- Create notebooks or add/remove traces
 - Invent ids
-- Query a team/project the user did not bind with `set_scope`
-
-If the user asks to change data, explain that this plugin is read-only
-and they should edit in the CloudSprite app. Offer to **show** what would
-match first (`search_datasets` preview).
+- Query or change a team/project the user did not bind with `set_scope`
+- Write or delete without showing the change and getting a yes first
+- Supply `confirm_name` for the user
 
 ## Reporting
 
 - Cite dataset **name + id**
 - Show matching parameters/tags
-- Note RBAC denials instead of retrying as someone else
+- Note RBAC denials instead of retrying

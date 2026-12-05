@@ -4,7 +4,7 @@ description: >
   Compute or explain mixed-mode (differential/common-mode) S-parameters from
   single-ended 2-port Touchstone pairs. Use for SDD/SCC/SDC/SCD, CMRR, port
   definitions, or balanced-device questions. Confirm port mapping before
-  any math. CloudSprite access is MCP reads only.
+  any math. Reads CloudSprite datasets through MCP; publishing results back is a write and needs the user's yes.
 ---
 
 # Mixed-mode S-parameter analysis
@@ -15,9 +15,9 @@ and for reading the source datasets in CloudSprite.
 **Reference:** Bert Simonovich, "A Guide for Single-Ended to Mixed-Mode
 S-Parameter Conversions," *Signal Integrity Journal*, July 2020.
 
-This plugin's MCP is **read-only**. You may inspect CloudSprite datasets
-and explain or compute locally. You may **not** publish new datasets or
-notebooks through MCP.
+Reading source datasets in CloudSprite uses read tools only. Creating a
+dataset or notebook with results is a write: it runs as the signed-in user,
+only after you show what will be created and the user says yes.
 
 ## What mixed-mode is
 
@@ -56,8 +56,8 @@ wrong. Always verify mapping **before** arithmetic.
 
 With scope set (`set_scope`):
 
-- `search_datasets` for the four port-pair files (often a shared serial,
-  fixture, or `mixed_mode` / `port_pair` / `polarity` parameter)
+- `datasets_read` (`list_datasets`) for the four port-pair files (often a
+  shared serial, fixture, or `mixed_mode` / `port_pair` / `polarity` parameter)
 - `get_dataset` on each for parameters, filenames, and trace inventory
 
 Look for:
@@ -154,16 +154,19 @@ in dB can still look right; **phase is wrong**. Use the formulas above.
 ## CloudSprite (this plugin)
 
 1. `set_scope` to the team/project that holds the four files.
-2. `search_datasets` + `get_dataset` to identify the four sources and
-   confirm mapping (filenames, parameters).
+2. `datasets_read` (`list_datasets`) + `get_dataset` to identify the four
+   sources and confirm mapping (filenames, parameters).
 3. `get_trace_summary` for x-range / point count — check the four files
    share a grid before combining.
-4. Raw S21 samples are **not** returned by MCP. If the user needs the
-   actual conversion, they run it locally (scikit-rf, their files or SDK)
-   with **their** credentials — never a token from this plugin.
-5. Do not `POST` datasets or notebooks. Say that publishing mixed-mode
-   results through the assistant is not in this release; they can upload
-   from the CloudSprite app.
+4. `get_trace_summary` does not return samples. If the user needs the
+   actual conversion, run it locally (scikit-rf, files they already have, or
+   the Python SDK with **their** credentials) — never a token from this plugin.
+   Raw samples are available only if the user asks (`get_trace_data`), and they
+   go to their AI provider.
+5. To save results back to CloudSprite, say what you would create (dataset
+   name, parameters, notebook). Only after the user says yes, upload with
+   `upload_datafile` or create the notebook with `notebooks_write`. Never
+   delete or overwrite an existing dataset as part of this workflow.
 
 ## Touchstone reminders
 
@@ -171,7 +174,7 @@ in dB can still look right; **phase is wrong**. Use the formulas above.
 - 50 Ω single-ended ↔ 100 Ω differential is the usual VNA/Touchstone
   convention
 - Upload format in the product is `.s2p`, not `.s1p` / CSV, when they
-  publish later from the app
+  publish results
 
 ## Common mistakes
 
