@@ -76,14 +76,13 @@ ChatGPT connectors are **coming soon**. Do not add CloudSprite as a ChatGPT cust
 
 ## What it does
 
-After you sign in and set scope, the model can:
+After you sign in and set scope, the model can act as you, with your CloudSprite permissions:
 
-- Read org / team / project context (`whoami` / `get_scope`, `list_orgs`, `list_teams`, `list_projects`, `set_scope`)
-- Search datasets, traces (summaries only), notebooks, and scripts
-- Search CloudSprite product docs and the SDK catalog (`search_knowledge`, `search_sdk`)
-- File a bug or feature request (`/feedback` → MCP `submit_feedback`)
+- **Read:** org / team / project context (`whoami`, `get_scope`, `list_orgs`, `list_teams`, `list_projects`), datasets, traces (summaries by default), notebooks and scripts, product docs and the SDK catalog (`search_knowledge`, `search_sdk`).
+- **Write:** create and change data you have permission to change, such as dataset parameters, tags, notebooks and uploaded files, and file product feedback (`submit_feedback`).
+- **Scope:** `set_scope` changes which org, team and project the session uses. It does not change any stored data.
 
-This release is **read-only** plus feedback. It does not mutate datasets, tags, notebooks, or scripts.
+Destructive actions (deletes, bulk changes) ask you to confirm before they run, and the skills tell the model to show you what will change first. CloudSprite enforces your role on every call: the assistant cannot do anything you could not do in the app. Anything it reads is sent to your AI provider as part of the conversation; see [Privacy](https://cloudsprite.io/privacy).
 
 ## MCP URL
 
@@ -102,10 +101,10 @@ Claude Code honors `CLOUDSPRITE_MCP_URL` if the client process has it set (`${CL
 ## Skills
 
 | Skill | Slash | Purpose |
-|-|-|
+|-|-|-|
 | `feedback` | `/feedback` | Confirm text, then call MCP `submit_feedback` |
 | `platform-howtos` | `/platform-howtos` | Sign-in, scope, and how to use CloudSprite from the assistant |
-| `datasets` | `/datasets` | Find datasets, parameters, tags, and notebooks (read) |
+| `datasets` | `/datasets` | Find datasets, parameters, tags, and notebooks; change them with confirmation |
 | `mixed-mode-analysis` | `/mixed-mode-analysis` | Differential / common-mode S-parameters from 2-port pairs |
 | `waveform-correlation` | `/waveform-correlation` | Pairwise Pearson QC across repeated traces |
 
@@ -131,7 +130,7 @@ If `CLOUDSPRITE_MCP_URL` is set, discovery and token endpoints follow that host 
 - Product: [https://cloudsprite.io](https://cloudsprite.io)
 - Docs: [https://docs.cloudsprite.io](https://docs.cloudsprite.io)
 - Email: [support@cloudsprite.io](mailto:support@cloudsprite.io)
-- Privacy: [privacy@cloudsprite.io](mailto:privacy@cloudsprite.io)
+- Privacy: [privacy@cloudsprite.io](mailto:privacy@cloudsprite.io), policy at [cloudsprite.io/privacy](https://cloudsprite.io/privacy)
 
 ## Releases
 

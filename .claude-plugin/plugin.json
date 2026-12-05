@@ -18,5 +18,7 @@
     "signal-integrity",
     "test-and-measurement",
     "mcp"
-  ]
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "privacyPolicyUrl": "https://cloudsprite.io/privacy"
 }
