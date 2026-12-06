@@ -25,6 +25,7 @@ prod = sys.argv[1]
 fail = 0
 
 ALLOWLIST = {
+    ".claude-plugin/icon.png",
     ".claude-plugin/marketplace.json",
     ".claude-plugin/plugin.json",
     ".gitignore",
@@ -34,6 +35,15 @@ ALLOWLIST = {
     "DIRECTORY.md",
     "LICENSE",
     "README.md",
+    "listings/README.md",
+    "listings/demo-account.md",
+    "listings/example-prompts.md",
+    "listings/grok-marketplace-entry.json",
+    "listings/grok-pr.md",
+    "listings/mcp-so.md",
+    "listings/official-registry.md",
+    "listings/pulsemcp.md",
+    "listings/server.json",
     "mcp.json",
     "plugin.json",
     "scripts/audit.sh",
@@ -142,6 +152,8 @@ for rel in sorted(ALLOWLIST):
         continue
     # This scanner file contains the patterns it looks for.
     if rel == "scripts/audit.sh":
+        continue
+    if rel.endswith(".png"):
         continue
     text = path.read_text(errors="replace")
     if SECRET_RE.search(text):

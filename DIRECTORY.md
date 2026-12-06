@@ -1,15 +1,13 @@
 # Directory listing packet
 
-Fill-in answers for the Claude plugin directory form and the Grok SHA-pin PR. **Do not submit either listing until production `https://api.cloudsprite.io/mcp` serves MCP (OAuth + rate limits).** Self-serve GitHub install (`/plugin marketplace add cloudsprite-io/cloudsprite-plugin`) can stay.
+Fill-in answers for the Claude plugin directory form and the Grok SHA-pin PR. Production `https://api.cloudsprite.io/mcp` has served MCP with OAuth since 2026-08-31. Self-serve GitHub install (`/plugin marketplace add cloudsprite-io/cloudsprite-plugin`) works without a listing.
 
-Registry / PulseMCP / mcp.so / Grok JSON packets: [listings/](listings/). Grok pin in this file is the tagged `v0.1.3` SHA; the listings packet tracks current `main` and must be re-pinned after that branch merges.
+Registry / PulseMCP / mcp.so / Grok JSON packets: [listings/](listings/). The Grok pin must be re-pinned to the `main` commit that contains the released version before a new PR (see [listings/README.md](listings/README.md)).
 
-Submitter: a CloudSprite org owner. Forms:
+Submitter: a CloudSprite org owner on a paid Claude plan. Portal:
 
-- Claude.ai: https://claude.ai/admin-settings/directory/submissions/plugins/new
-- Console: https://platform.claude.com/plugins/submit
-- Status: https://claude.ai/admin-settings/directory/submissions
-- Grok: PR to https://github.com/xai-org/plugin-marketplace (fork, one catalog entry)
+- Claude: https://claude.ai/directory/manage (Submit new, Plugin bundle). The old Console form at `platform.claude.com/plugins/submit` is no longer supported.
+- Grok: PR to https://github.com/xai-org/plugin-marketplace (fork, one catalog entry), or https://grok.com/marketplace/submit-a-plugin
 
 Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting. Plugin slug `cloudsprite` is **immutable** once listed.
 
@@ -20,7 +18,7 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Plugin name / slug | `cloudsprite` |
 | Display name | CloudSprite |
 | GitHub repository | https://github.com/cloudsprite-io/cloudsprite-plugin |
-| Version | `0.1.3` (tag `v0.1.3`) |
+| Version | `0.1.4` (tag `v0.1.4`) |
 | License | MIT |
 | Homepage | https://cloudsprite.io |
 | Documentation | https://docs.cloudsprite.io |
@@ -29,14 +27,14 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Support | support@cloudsprite.io |
 | Privacy contact | privacy@cloudsprite.io |
 | Author | CloudSprite (Brushfield Ventures LLC d/b/a CloudSprite) |
-| Short description | Talk to CloudSprite as the signed-in user: search datasets and docs, set org/team/project scope, and file product feedback. |
+| Short description | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. |
 | Category | Test and measurement / RF / signal integrity |
 
 ### Long description (paste)
 
-CloudSprite is a measurement-data platform for RF and signal-integrity work. This plugin connects Claude to the customer's CloudSprite account over remote MCP (Streamable HTTP). After OAuth, the model can search datasets, traces (summaries only), notebooks, and scripts in the bound org/team/project; search product docs and the Python SDK catalog; run mixed-mode and waveform-QC skills; and file confidential product feedback.
+CloudSprite is a measurement-data platform for RF and signal-integrity work. This plugin connects Claude to the customer's CloudSprite account over remote MCP (Streamable HTTP). After OAuth, the model can search datasets, traces (summaries by default, raw data when asked), notebooks, and scripts in the bound org/team/project; search product docs and the Python SDK catalog; run mixed-mode and waveform-QC skills; and file confidential product feedback.
 
-The plugin is **read-only** plus `submit_feedback`. It does not mutate datasets, tags, notebooks, or scripts. There are no API keys or tracker tokens in the repository. OAuth tokens stay in the client.
+The connector reads and writes. It can read datasets, traces, notebooks and scripts, and it can create or change data the signed-in user has permission to change (dataset parameters, tags, notebooks, uploaded files) and file product feedback. Destructive actions ask the user to confirm first, and CloudSprite enforces the user's role on every call. Results are sent to the user's AI provider as part of the conversation. There are no API keys or tracker tokens in the repository. OAuth tokens stay in the client.
 
 Install from GitHub (works before directory listing):
 
@@ -69,32 +67,23 @@ Staff-only: `CLOUDSPRITE_MCP_URL` retargets Claude Code at another origin (for e
 
 OAuth 2.1 with PKCE. `token_endpoint_auth_methods_supported: none` (public client). Scopes: `openid email profile`. No client secret in the plugin.
 
-### Example prompts (need ≥ 3)
+### Example prompts (need >= 3)
 
-1. "Which datasets in this project have lot=15?"
-2. "Set my CloudSprite scope to the team and project I pick, then show me what I can see."
-3. "Walk me through mixed-mode SDD21 from these four port-pair S2P files. Confirm the port mapping first."
-4. "Find outlier S21 traces in this batch using pairwise Pearson correlation."
-5. "/feedback the S2P export drops comments"
+Maintained in [listings/example-prompts.md](listings/example-prompts.md) (Anthropic examples plus the OpenAI 5 positive and 3 negative test cases).
 
-### Screenshots to capture (attach in the form)
+### Screenshots
 
-1. `/plugin marketplace add cloudsprite-io/cloudsprite-plugin` then `/plugin install cloudsprite@cloudsprite` succeeding.
-2. Client OAuth / CloudSprite sign-in in the browser.
-3. A read query (`search_datasets` or `get_scope`) returning the signed-in team's data.
-4. Optional: `/feedback` confirmation, then a filed-id result.
-
-Do **not** screenshot customer data from a paying tenant. Use the Anthropic test account (below).
+None are required for a plugin bundle. Do not hand-make screenshots or use mock servers. If a reviewer asks for one, use the e2e-smoke screenshots that CI saves against the dev environment, or a recording made against the demo tenant.
 
 ### Test account (Anthropic reviewers)
 
-Create a dedicated CloudSprite user in a **demo** org/team/project with a handful of non-customer S2P files (mixed-mode port-pair set + a small S21 batch). Read-only is enough. Put credentials only in the form, never in this repo.
+Standard test account with sample data: a dedicated user in a demo org/team/project, no MFA, non-customer S2P files. Plan and steps: [listings/demo-account.md](listings/demo-account.md). Put credentials only in the form, never in this repo.
 
 ### Icon
 
-512×512 PNG of the CloudSprite mark (transparent or light background). Not in this repo — attach in the form.
+`.claude-plugin/icon.png` (1024x1024 PNG, referenced from `plugin.json`). The first icon saved in the portal becomes the listing icon permanently, so change it before the first save, not after.
 
-## Grok SHA-pin (same repo, do not open until prod MCP is live)
+## Grok SHA-pin (same repo)
 
 Fork https://github.com/xai-org/plugin-marketplace, branch from `main`, add **one** remote entry to `.grok-plugin/marketplace.json`, regenerate `.grok-plugin/plugin-index.json`, run:
 
@@ -109,7 +98,7 @@ python3 scripts/generate-plugin-index.py --check
 ```json
 {
   "name": "cloudsprite",
-  "description": "Talk to CloudSprite as the signed-in user: search datasets and docs, set org/team/project scope, and file product feedback.",
+  "description": "Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback.",
   "source": {
     "source": "url",
     "url": "https://github.com/cloudsprite-io/cloudsprite-plugin.git",
