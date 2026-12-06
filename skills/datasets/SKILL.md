@@ -40,7 +40,7 @@ results yourself, and say so.
 
 | User says | Do |
 |-|-|
-| "Which datasets in this project have lot=15?" | `parameters_read` `list_parameter_keys` (`q`: "lot") for the key id, then `datasets_read` `list_datasets` with `param: ["<key id>:15"]` (values are strings). If the server answers "unresolved", list with `include_parameters: true` and filter the results yourself, and say so. |
+| "Which datasets in this project have lot=15?" | `datasets_read` `list_datasets` with `param: ["lot:15"]` (`<parameter title>:<value>`, values are strings; a key id also works). The server filters, so no need to fetch every dataset. |
 | "Show datasets tagged needs-review" | `tags_read` `list_tags` for the tag id, then `datasets_read` `list_datasets` with `tag_id: ["<tag id>"]` |
 | "What is on dataset ABC?" | `datasets_read` `list_datasets` to get the id, then `get_dataset` |
 | "What traces does it have?" | `get_dataset` (inventory), then `get_trace_summary` per trace |
