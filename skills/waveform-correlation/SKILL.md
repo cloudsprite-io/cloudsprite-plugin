@@ -3,7 +3,7 @@ name: waveform-correlation
 description: >
   Detect outlier waveforms in a CloudSprite project with pairwise Pearson
   correlation and describe a clean average of the good traces. Use for
-  batch QC on S21, amplitude, or any repeated measurement. MCP is read-only.
+  batch QC on S21, amplitude, or any repeated measurement. Reads through MCP; saving results is a write and asks first.
 ---
 
 # Waveform correlation (QC)
@@ -11,9 +11,9 @@ description: >
 Pairwise Pearson correlation across traces in a CloudSprite project:
 score each trace, flag outliers, describe a clean average of the rest.
 
-MCP in this plugin is **read-only**. You can find traces and reason about
-shape from summaries. You cannot publish an average dataset or an outlier
-notebook through MCP.
+Finding traces and reading summaries uses read tools. Saving an average
+dataset or an outlier notebook is a write: it runs as the signed-in user,
+only after you show what will be created and the user says yes.
 
 ## Pearson r for waveform QC
 
@@ -38,7 +38,7 @@ pollute the reference. Score pairwise, then average only the good traces.
 
 ### 1. Project and trace type
 
-`search_datasets` / `get_dataset` in the bound project. List trace names
+`datasets_read` (`list_datasets`) / `get_dataset` in the bound project. List trace names
 actually present, then ask which to correlate. If only one type exists
 across the set, use it.
 
@@ -81,16 +81,20 @@ If **every** trace flags as an outlier, σ is too tight — say so.
 ## CloudSprite (this plugin)
 
 1. `set_scope` to the team/project.
-2. `search_datasets` with the batch/parameter/name filter.
+2. `datasets_read` (`list_datasets`) with the batch/parameter/name filter.
 3. `get_dataset` for ids, names, parameters, trace inventory.
 4. `get_trace_summary` for x-range, point count, min/max/mean — enough
    to spot a wildly different file, **not** enough to compute Pearson r
    (that needs the samples).
 5. For the actual r matrix the user runs local code (NumPy/SciPy) on
    files they already have, or the Python SDK with **their** credentials.
-   This plugin has no token and does not return raw arrays.
-6. Do not publish the average or an outlier notebook via MCP. Point them
-   at the CloudSprite app to upload results in this release.
+   Raw arrays are available only if the user asks (`get_trace_data`), and they
+   go to their AI provider. Prefer local files.
+6. To save the average or an outlier notebook, say what you would create
+   (names, parameters, which traces). Only after the user says yes, create the dataset with
+   `datasets_write` (`create_dataset`: title, project_id, description), upload the file with `upload_datafile`,
+   or create the notebook with `notebooks_write`. Never
+   delete or overwrite existing datasets as part of QC.
 
 ## Minimum checks
 
