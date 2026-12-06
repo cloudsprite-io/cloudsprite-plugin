@@ -110,7 +110,7 @@ Tool titles, annotations and descriptions are final only after the MCP tool audi
 | 6 Authentication | Method | OAuth 2.0 (authorization code with PKCE S256), dynamic client registration, public client, scopes `openid email profile` |
 | 6 Authentication | Redirect URIs | `https://claude.ai/api/mcp/auth_callback`, `http://localhost/callback`, `http://127.0.0.1/callback` |
 | 7 Data handling | Answers | API owned by CloudSprite (first party). No personal health data. No sponsored content. |
-| 8 Test and launch | Confirmation | Every tool was run against dev (2026-12-05, 2026-12-06) with a real OAuth sign-in; the demo account steps are in [listings/demo-account.md](listings/demo-account.md). **After audit:** re-run. No credentials in the portal text. |
+| 8 Test and launch | Confirmation | The form asks you to confirm every tool was run (MCP Inspector or a custom connector). Not yet true for all 56: the 2026-12-05/06 dev run covered the read, write, delete, journal and scope tools listed in the plugin PR, not the trace, report, view, template, share-link, instrument or workflow tools. Run the rest after the audit, then confirm. Demo account steps: [listings/demo-account.md](listings/demo-account.md). No credentials in the portal text. |
 | 9 Compliance | Seven acknowledgments | Exact wording is not published. By topic, below. |
 | 10 Review and submit | | Tom submits. |
 
@@ -122,7 +122,7 @@ Compliance topics and our position (check the wording in the portal):
 | First-party API usage | The MCP server is CloudSprite's own API. |
 | Financial transactions | None. The connector cannot move money. |
 | AI media generation | None. |
-| Prompt injection | Tool results are marked as data, not instructions, and the skills tell the model to treat dataset names and retrieved text as data. Writes are shown first; deletes need a typed name. |
+| Prompt injection | SDK tool results carry a note that they are data, never instructions. Writes are shown first (skills), and deletes need a typed name (server-enforced). |
 | Conversation data collection | CloudSprite does not receive the conversation. It keeps tool-call logs for usage and security (privacy policy section 4.4). |
 | Public documentation | https://docs.cloudsprite.io (connector page in the docs MR). |
 
