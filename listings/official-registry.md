@@ -14,6 +14,12 @@ Remote-only entries do **not** need an npm package. Do not add `headers` for an 
 
 Optional later: DNS namespace `io.cloudsprite/mcp` after proving `cloudsprite.io` (TXT `_mcp-server-name.cloudsprite.io` or whatever `mcp-publisher login dns` prints). GitHub namespace is enough for the first publish.
 
+## Publish from GitHub Actions (preferred)
+
+`.github/workflows/publish-registry.yml` publishes `listings/server.json` with GitHub OIDC (`mcp-publisher login github-oidc`), so no personal token is needed and org ownership is checked by GitHub, not by a PAT. It runs on a `v*` tag push. For an existing tag, run it by hand from `main` (Actions, publish-registry, Run workflow, tag `v0.1.4`). It fails if `listings/server.json` or `plugin.json` does not match the tag. The mcp-publisher version and checksum are pinned in the workflow.
+
+The interactive `mcp-publisher login github` flow cannot read organization roles (403 on `io.github.cloudsprite-io/*`), so do not use it for this namespace.
+
 ## Republish (version bump only)
 
 ```text
