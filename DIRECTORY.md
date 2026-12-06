@@ -1,6 +1,6 @@
 # Directory listing packet
 
-Fill-in answers for the Claude plugin directory form and the Grok SHA-pin PR. Production `https://api.cloudsprite.io/mcp` has served MCP with OAuth since 2026-08-31. Self-serve GitHub install (`/plugin marketplace add cloudsprite-io/cloudsprite-plugin`) works without a listing.
+Fill-in answers for the Claude plugin directory form, the Claude connector (MCP) form and the Grok SHA-pin PR. Production `https://api.cloudsprite.io/mcp` has served MCP with OAuth since 2026-08-31. Self-serve GitHub install (`/plugin marketplace add cloudsprite-io/cloudsprite-plugin`) works without a listing.
 
 Registry / PulseMCP / mcp.so / Grok JSON packets: [listings/](listings/). The Grok pin must be re-pinned to the `main` commit that contains the released version before a new PR (see [listings/README.md](listings/README.md)).
 
@@ -82,6 +82,49 @@ Standard test account with sample data: a dedicated user in a demo org/team/proj
 ### Icon
 
 `.claude-plugin/icon.png` (1024x1024 PNG, referenced from `plugin.json`). The first icon saved in the portal becomes the listing icon permanently, so change it before the first save, not after.
+
+## Claude connector form (MCP server)
+
+Anthropic asks that a remote MCP server referenced by a plugin is also submitted as a connector. Submit both, the connector first or together. Portal: https://claude.ai/directory/manage, **Submit new**, **MCP connector**. Sources: claude.com/docs/connectors/building/submission, /review-criteria, /authentication, claude.com/docs/directory/publish.md.
+
+Tool titles, annotations and descriptions are final only after the MCP tool audit (mcp-tool-audit-2d). Re-check the rows marked **after audit** before submitting.
+
+| Step | Field | Answer |
+|-|-|-|
+| 1 Connection | Server URL (single URL) | `https://api.cloudsprite.io/mcp` |
+| 2 Tools | Tool list | Auto-synced from the server. Every tool has a title and read-only or destructive hints (56 tools, public list `https://api.cloudsprite.io/mcp/tools.json`). **After audit:** confirm titles and hints again. |
+| 3 Listing | Name (100 or fewer) | CloudSprite |
+| 3 Listing | One-liner (200 or fewer) | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. (157 chars) |
+| 3 Listing | Description (2,000 or fewer) | The long description above, without the install block (about 1,000 chars). **After audit:** update if tool wording changes. |
+| 3 Listing | Categories (1 to 5) | Pick the closest from the portal list: test and measurement, data analysis, engineering. Slug `cloudsprite` is permanent. |
+| 3 Listing | Documentation URL | https://docs.cloudsprite.io/platform/claude-connector/ (live once the docs MR is merged and published; until then https://docs.cloudsprite.io/platform/connect-your-ai/) |
+| 3 Listing | Privacy policy URL | https://cloudsprite.io/privacy (section 4.4 covers the connector) |
+| 3 Listing | Support contact | support@cloudsprite.io |
+| 3 Listing | Icon | `.claude-plugin/icon.png` (1024x1024). The first icon saved becomes the listing icon permanently. |
+| 4 Use cases | Primary uses | Find datasets by parameter or tag, inspect traces by summary, run mixed-mode and waveform QC analysis, tag and annotate datasets, file product feedback. |
+| 4 Use cases | Prerequisites | A CloudSprite account with access to an org, team and project. Role limits what the connector can change. |
+| 4 Use cases | Reads, writes or both | Both. Deletes need the user to type the exact item name. |
+| 5 Company | Company name | Brushfield Ventures LLC d/b/a CloudSprite |
+| 5 Company | Website | https://cloudsprite.io |
+| 5 Company | Primary contact | Tom's call (use a monitored role address such as support@cloudsprite.io) |
+| 6 Authentication | Method | OAuth 2.0 (authorization code with PKCE S256), dynamic client registration, public client, scopes `openid email profile` |
+| 6 Authentication | Redirect URIs | `https://claude.ai/api/mcp/auth_callback`, `http://localhost/callback`, `http://127.0.0.1/callback` |
+| 7 Data handling | Answers | API owned by CloudSprite (first party). No personal health data. No sponsored content. |
+| 8 Test and launch | Confirmation | Every tool was run against dev (2026-12-05, 2026-12-06) with a real OAuth sign-in; the demo account steps are in [listings/demo-account.md](listings/demo-account.md). **After audit:** re-run. No credentials in the portal text. |
+| 9 Compliance | Seven acknowledgments | Exact wording is not published. By topic, below. |
+| 10 Review and submit | | Tom submits. |
+
+Compliance topics and our position (check the wording in the portal):
+
+| Topic | Position |
+|-|-|
+| Directory guidelines | The plugin and connector follow them; see the rows above. |
+| First-party API usage | The MCP server is CloudSprite's own API. |
+| Financial transactions | None. The connector cannot move money. |
+| AI media generation | None. |
+| Prompt injection | Tool results are marked as data, not instructions, and the skills tell the model to treat dataset names and retrieved text as data. Writes are shown first; deletes need a typed name. |
+| Conversation data collection | CloudSprite does not receive the conversation. It keeps tool-call logs for usage and security (privacy policy section 4.4). |
+| Public documentation | https://docs.cloudsprite.io (connector page in the docs MR). |
 
 ## Grok SHA-pin (same repo)
 
