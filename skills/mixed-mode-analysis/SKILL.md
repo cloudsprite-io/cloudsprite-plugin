@@ -165,7 +165,7 @@ in dB can still look right; **phase is wrong**. Use the formulas above.
    go to their AI provider.
 5. To save results back to CloudSprite, say what you would create (dataset
    name, parameters, notebook). Only after the user says yes, create the dataset with
-   `datasets_write` (`create_dataset`), upload the file with `upload_datafile`,
+   `datasets_write` (`create_dataset`: title, project_id, description), upload the file with `upload_datafile`,
    or create the notebook with `notebooks_write`. Never
    delete or overwrite an existing dataset as part of this workflow.
 
