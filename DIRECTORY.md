@@ -106,7 +106,7 @@ Tool titles, annotations and descriptions are final only after the MCP tool audi
 | 4 Use cases | Reads, writes or both | Both. Deletes need the user to type the exact item name. |
 | 5 Company | Company name | Brushfield Ventures LLC d/b/a CloudSprite |
 | 5 Company | Website | https://cloudsprite.io |
-| 5 Company | Primary contact | Tom's call (use a monitored role address such as support@cloudsprite.io) |
+| 5 Company | Primary contact | ops@cloudsprite.io |
 | 6 Authentication | Method | OAuth 2.0 (authorization code with PKCE S256), dynamic client registration, public client, scopes `openid email profile` |
 | 6 Authentication | Redirect URIs | `https://claude.ai/api/mcp/auth_callback`, `http://localhost/callback`, `http://127.0.0.1/callback` |
 | 7 Data handling | Answers | API owned by CloudSprite (first party). No personal health data. No sponsored content. |
