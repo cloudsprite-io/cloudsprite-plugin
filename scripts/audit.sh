@@ -28,6 +28,7 @@ ALLOWLIST = {
     ".claude-plugin/icon.png",
     ".claude-plugin/marketplace.json",
     ".claude-plugin/plugin.json",
+    ".github/workflows/publish-registry.yml",
     ".gitignore",
     ".grok-plugin/marketplace.json",
     ".grok-plugin/plugin.json",

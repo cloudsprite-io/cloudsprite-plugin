@@ -1,0 +1,87 @@
+# Publish listings/server.json to the official MCP Registry.
+#
+# Auth is GitHub OIDC (`mcp-publisher login github-oidc`): no personal tokens.
+# Runs on a v* tag push, or by hand (workflow_dispatch) for an existing tag.
+# For a manual run, choose the branch `main` and pass the tag, for example v0.1.4.
+name: publish-registry
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing release tag to publish, for example v0.1.4"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-registry
+  cancel-in-progress: false
+
+env:
+  # Pinned mcp-publisher release and its sha256 (matches the digest GitHub shows
+  # for the asset). To upgrade: change both values together.
+  MCP_PUBLISHER_VERSION: v1.8.23
+  MCP_PUBLISHER_SHA256: d338561760933e87af6dfce4673b0b9e76d2bb7b954f8d090a9285a77a2d449c
+
+jobs:
+  publish:
+    # Manual runs must start from main so the workflow file is the reviewed one.
+    if: github.event_name == 'push' || github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      id-token: write
+      contents: read
+    env:
+      RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.tag || github.ref_name }}
+    steps:
+      - name: Check tag format
+        run: |
+          if [[ ! "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "tag '$RELEASE_TAG' is not vMAJOR.MINOR.PATCH" >&2
+            exit 1
+          fi
+
+      - name: Check out the tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/tags/${{ env.RELEASE_TAG }}
+          persist-credentials: false
+
+      - name: Check versions match the tag
+        run: |
+          want="${RELEASE_TAG#v}"
+          for f in listings/server.json plugin.json; do
+            got="$(python3 -c 'import json,sys; print(json.load(open(sys.argv[1]))["version"])' "$f")"
+            if [[ "$got" != "$want" ]]; then
+              echo "$f version '$got' does not match tag $RELEASE_TAG" >&2
+              exit 1
+            fi
+          done
+
+      - name: Install mcp-publisher (pinned, checksum verified)
+        run: |
+          set -euo pipefail
+          url="https://github.com/modelcontextprotocol/registry/releases/download/${MCP_PUBLISHER_VERSION}/mcp-publisher_linux_amd64.tar.gz"
+          curl -fsSL -o mcp-publisher.tar.gz "$url"
+          echo "${MCP_PUBLISHER_SHA256}  mcp-publisher.tar.gz" | sha256sum -c -
+          tar xzf mcp-publisher.tar.gz mcp-publisher
+          sudo install -m 0755 mcp-publisher /usr/local/bin/mcp-publisher
+          rm -f mcp-publisher mcp-publisher.tar.gz
+
+      - name: Validate server.json
+        working-directory: listings
+        run: mcp-publisher validate server.json
+
+      - name: Log in with GitHub OIDC
+        run: mcp-publisher login github-oidc
+
+      - name: Publish
+        working-directory: listings
+        run: mcp-publisher publish server.json
