@@ -10,13 +10,15 @@ the review form.
 
 | Item | Value |
 |-|-|
-| Org | `CloudSprite Demo` (non-customer, flagged internal) |
+| Org | `CloudSprite Directory Review` (non-customer, flagged internal) |
 | Team | `Demo` |
 | Project | `RF Demo` |
 | Reviewer user | `directory-review@<demo mailbox>`; password sign-in, no MFA, no expiry |
 | Role | Member of `Demo` with write access limited to `RF Demo`, so reviewers can exercise write prompts and cannot reach any other tenant |
 
 ## Sample data (non-customer, synthetic or public)
+
+The files are committed in [sample-data/](sample-data/README.md) with the parameters to set on upload.
 
 1. Mixed-mode port-pair set for serial `G6`: four 2-port S2P files named
    `G6_Probe_p13_PN.s2p`, `G6_Probe_p14_PN.s2p`, `G6_Probe_p23_PN.s2p`,
