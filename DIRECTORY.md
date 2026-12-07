@@ -87,15 +87,15 @@ Standard test account with sample data: a dedicated user in a demo org/team/proj
 
 Anthropic asks that a remote MCP server referenced by a plugin is also submitted as a connector. Submit both, the connector first or together. Portal: https://claude.ai/directory/manage, **Submit new**, **MCP connector**. Sources: claude.com/docs/connectors/building/submission, /review-criteria, /authentication, claude.com/docs/directory/publish.md.
 
-Tool titles, annotations and descriptions are final only after the MCP tool audit (mcp-tool-audit-2d). Re-check the rows marked **after audit** before submitting.
+The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, merged 2026-12-06). Dropped from MCP: `use_sdk_write`, `get_context` and the `upload_figure_json` action. Submit once the audit lane has confirmed the final dev rerun and prod has the same surface.
 
 | Step | Field | Answer |
 |-|-|-|
 | 1 Connection | Server URL (single URL) | `https://api.cloudsprite.io/mcp` |
-| 2 Tools | Tool list | Auto-synced from the server. Every tool has a title and read-only or destructive hints (56 tools, public list `https://api.cloudsprite.io/mcp/tools.json`). **After audit:** confirm titles and hints again. |
+| 2 Tools | Tool list | Auto-synced from the server: 54 tools (28 read, 15 write, 11 destructive), each with a title and `readOnlyHint` or `destructiveHint`. One-line table: [listings/tool-list.md](listings/tool-list.md). Live list: `https://api.cloudsprite.io/mcp/tools.json`. The audit surface (api!1022, api!1023) is on dev; prod gets it in the next API release, so submit after that. |
 | 3 Listing | Name (100 or fewer) | CloudSprite |
 | 3 Listing | One-liner (200 or fewer) | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. (157 chars) |
-| 3 Listing | Description (2,000 or fewer) | The long description above, without the install block (about 1,000 chars). **After audit:** update if tool wording changes. |
+| 3 Listing | Description (2,000 or fewer) | The long description above, without the install block (about 1,000 chars). It says the connector reads and writes and that deletes ask first; that matches the final surface. |
 | 3 Listing | Categories (1 to 5) | Pick the closest from the portal list: test and measurement, data analysis, engineering. Slug `cloudsprite` is permanent. |
 | 3 Listing | Documentation URL | https://docs.cloudsprite.io/platform/claude-connector/ (live once the docs MR is merged and published; until then https://docs.cloudsprite.io/platform/connect-your-ai/) |
 | 3 Listing | Privacy policy URL | https://cloudsprite.io/privacy (section 4.4 covers the connector) |
@@ -110,7 +110,7 @@ Tool titles, annotations and descriptions are final only after the MCP tool audi
 | 6 Authentication | Method | OAuth 2.0 (authorization code with PKCE S256), dynamic client registration, public client, scopes `openid email profile` |
 | 6 Authentication | Redirect URIs | `https://claude.ai/api/mcp/auth_callback`, `http://localhost/callback`, `http://127.0.0.1/callback` |
 | 7 Data handling | Answers | API owned by CloudSprite (first party). No personal health data. No sponsored content. |
-| 8 Test and launch | Confirmation | The form asks you to confirm every tool was run (MCP Inspector or a custom connector). Not yet true for all 56: the 2026-12-05/06 dev run covered the read, write, delete, journal and scope tools listed in the plugin PR, not the trace, report, view, template, share-link, instrument or workflow tools. Run the rest after the audit, then confirm. Demo account steps: [listings/demo-account.md](listings/demo-account.md). No credentials in the portal text. |
+| 8 Test and launch | Confirmation | Every tool run on dev 2026-12-06 via `scripts/mcp_tool_audit.py` (cloudsprite-api). The final 54/54 rerun is confirmed by the audit lane before submission. Demo account steps: [listings/demo-account.md](listings/demo-account.md). No credentials in the portal text. |
 | 9 Compliance | Seven acknowledgments | Exact wording is not published. By topic, below. |
 | 10 Review and submit | | Tom submits. |
 

@@ -45,6 +45,7 @@ ALLOWLIST = {
     "listings/official-registry.md",
     "listings/pulsemcp.md",
     "listings/server.json",
+    "listings/tool-list.md",
     "mcp.json",
     "plugin.json",
     "scripts/audit.sh",
