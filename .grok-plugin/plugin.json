@@ -1,7 +1,7 @@
 {
   "name": "cloudsprite",
   "displayName": "CloudSprite",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback.",
   "author": {
     "name": "CloudSprite",

@@ -18,7 +18,7 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Plugin name / slug | `cloudsprite` |
 | Display name | CloudSprite |
 | GitHub repository | https://github.com/cloudsprite-io/cloudsprite-plugin |
-| Version | `0.1.4` (tag `v0.1.4`) |
+| Version | `0.1.5` (tag `v0.1.5`) |
 | License | MIT |
 | Homepage | https://cloudsprite.io |
 | Documentation | https://docs.cloudsprite.io |

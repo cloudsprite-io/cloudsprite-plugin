@@ -34,6 +34,7 @@ ALLOWLIST = {
     ".grok-plugin/plugin.json",
     ".mcp.json",
     "DIRECTORY.md",
+    "CHANGELOG.md",
     "LICENSE",
     "README.md",
     "listings/README.md",
