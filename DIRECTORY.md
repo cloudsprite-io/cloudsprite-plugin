@@ -103,7 +103,7 @@ The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, me
 | 3 Listing | Icon | `.claude-plugin/icon.png` (1024x1024). The first icon saved becomes the listing icon permanently. |
 | 4 Use cases | Primary uses | Find datasets by parameter or tag, inspect traces by summary, run mixed-mode and waveform QC analysis, tag and annotate datasets, file product feedback. |
 | 4 Use cases | Prerequisites | A CloudSprite account with access to an org, team and project. Role limits what the connector can change. |
-| 4 Use cases | Reads, writes or both | Both. Deletes need the user to type the exact item name. |
+| 4 Use cases | Reads, writes or both | Both. Deletes need the user to type the exact item name; only removing a link between records (no data deleted) skips it. |
 | 5 Company | Company name | Brushfield Ventures LLC d/b/a CloudSprite |
 | 5 Company | Website | https://cloudsprite.io |
 | 5 Company | Primary contact | ops@cloudsprite.io |
@@ -122,7 +122,7 @@ Compliance topics and our position (check the wording in the portal):
 | First-party API usage | The MCP server is CloudSprite's own API. |
 | Financial transactions | None. The connector cannot move money. |
 | AI media generation | None. |
-| Prompt injection | SDK tool results carry a note that they are data, never instructions. Writes are shown first (skills), and deletes need a typed name (server-enforced). |
+| Prompt injection | SDK tool results carry a note that they are data, never instructions. Writes are shown first (skills), and deletes need a typed name (server-enforced; only removing a link between records, which deletes no data, skips it). |
 | Conversation data collection | CloudSprite does not receive the conversation. It keeps tool-call logs for usage and security (privacy policy section 4.4). |
 | Public documentation | https://docs.cloudsprite.io (connector page in the docs MR). |
 
