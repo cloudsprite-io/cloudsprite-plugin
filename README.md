@@ -82,7 +82,7 @@ After you sign in and set scope, the model can act as you, with your CloudSprite
 - **Write:** create and change data you have permission to change, such as dataset parameters, tags, notebooks and uploaded files, and file product feedback (`submit_feedback`).
 - **Scope:** `set_scope` changes which org, team and project the session uses. It does not change any stored data.
 
-Deletes require you to type the exact name of the item before they run, and the skills tell the model to show you what will change before any write. CloudSprite enforces your role on every call: the assistant cannot do anything you could not do in the app. Anything it reads is sent to your AI provider as part of the conversation; see [Privacy](https://cloudsprite.io/privacy).
+Deletes require you to type the exact name of the item before they run; only removing a link between records (no data deleted) skips it. The skills tell the model to show you what will change before any write. CloudSprite enforces your role on every call: the assistant cannot do anything you could not do in the app. Anything it reads is sent to your AI provider as part of the conversation; see [Privacy](https://cloudsprite.io/privacy).
 
 ## MCP URL
 
@@ -134,7 +134,7 @@ If `CLOUDSPRITE_MCP_URL` is set, discovery and token endpoints follow that host 
 
 ## Releases
 
-Git tags are `v` + the `version` in `plugin.json` (currently `0.1.4`). Maintainers publish with `scripts/publish.sh` after `scripts/audit.sh` passes. Republishing the same tag is a no-op if `HEAD` still matches; a different tree at the same version fails.
+Git tags are `v` + the `version` in `plugin.json` (currently `0.1.5`). Maintainers publish with `scripts/publish.sh` after `scripts/audit.sh` passes. Republishing the same tag is a no-op if `HEAD` still matches; a different tree at the same version fails.
 
 ## License
 

@@ -64,7 +64,7 @@ action; a call with wrong arguments returns the expected ones.
 | Notebooks in the project | `notebooks_read` (`list_notebooks`, `get_notebook_bootstrap`) |
 | Saved scripts (CloudScripts) | `cloudscripts_read` (`list_scripts`, `get_script`) |
 | Notes on datasets and notebooks | `journals_read`; `journals_write` / `journals_delete` to change notes the assistant wrote |
-| Anything else in the SDK catalog | `use_sdk_read` (reads), `use_sdk_write` (writes) |
+| Anything else the SDK catalog can read | `use_sdk_read`. Writes go through the `*_write` tools above. |
 | Upload a file into a dataset | `upload_datafile` |
 
 Prefer `get_trace_summary` over raw samples: statistics, not arrays. Fetch
@@ -73,7 +73,7 @@ raw data (`get_trace_data`) only when the user asks.
 **Writes.** This plugin can create and change data as the signed-in user.
 Before any write, say what will change and wait for a yes. PUT/PATCH writes
 overwrite existing values and clients mark them destructive: quote old and new.
-**Deletes** (`*_delete`, and destructive calls through `use_sdk_write`) need
+**Deletes** (`*_delete`) need
 `confirm_name`: the exact title or slug, typed by the user. Never fill it in
 yourself. CloudSprite checks the user's role on every call; do not call REST
 `POST`/`PATCH`/`DELETE` yourself.

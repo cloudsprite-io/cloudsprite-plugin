@@ -36,6 +36,7 @@ Plugin slug `cloudsprite` is **immutable** once a directory lists it.
 | mcp.so | [mcp-so.md](mcp-so.md) | https://mcp.so/submit |
 | Claude directory | [../DIRECTORY.md](../DIRECTORY.md) | https://claude.ai/directory/manage |
 | Demo account plan | [demo-account.md](demo-account.md) | Reviewer test account (Claude, OpenAI) |
+| Tool list | [tool-list.md](tool-list.md) | 54-tool table for the connector form (final surface) |
 | Example prompts and test cases | [example-prompts.md](example-prompts.md) | Claude form (>=3 prompts), OpenAI review (5 + 3 cases) |
 | Grok marketplace | [grok-marketplace-entry.json](grok-marketplace-entry.json) | New PR (PR #453 closed) plus https://grok.com/marketplace/submit-a-plugin |
 
