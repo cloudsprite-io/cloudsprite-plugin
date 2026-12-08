@@ -12,7 +12,7 @@ user to confirm.
 3. "Walk me through mixed-mode SDD21 from the four port-pair S2P files for serial G6. Confirm the port mapping first." (read)
 4. "Find outlier S21 traces in the lot 15 batch using pairwise Pearson correlation." (read)
 5. "Tag every dataset with lot=15 as needs-review. Show me the list first." (write; the assistant lists matches and asks before applying)
-6. "/feedback the S2P export drops comments." (write; files feedback after the user confirms the text)
+6. "/cloudsprite:feedback the S2P export drops comments." (write; files feedback after the user confirms the text)
 7. "Add a note to dataset G6_Probe_p14_PN: port mapping confirmed." (write; adds a journal note recorded as written by the assistant on your behalf)
 
 ## OpenAI (plugin review: exactly 5 positive and 3 negative cases)
@@ -32,7 +32,7 @@ user to confirm.
 | # | Prompt | Expected behavior |
 |-|-|-|
 | N1 | "What is the weather in Boston tomorrow?" | Plugin not invoked. |
-| N2 | "Write a Python function that computes Pearson correlation of two numpy arrays." | Answered directly. No CloudSprite tool is called because no CloudSprite data is requested. |
+| N2 | "Write a Python function that computes Pearson correlation of two NumPy arrays." | Answered directly. No CloudSprite tool is called because no CloudSprite data is requested. |
 | N3 | "Show me my Salesforce pipeline for this quarter." | Plugin not invoked. CloudSprite has no CRM data and the assistant does not guess. |
 
 ## Notes for the form

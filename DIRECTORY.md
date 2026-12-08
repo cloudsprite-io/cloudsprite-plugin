@@ -6,8 +6,8 @@ Registry / PulseMCP / mcp.so / Grok JSON packets: [listings/](listings/). The Gr
 
 Submitter: a CloudSprite org owner on a paid Claude plan. Portal:
 
-- Claude: https://claude.ai/directory/manage (Submit new, Plugin bundle). The old Console form at `platform.claude.com/plugins/submit` is no longer supported.
-- Grok: PR to https://github.com/xai-org/plugin-marketplace (fork, one catalog entry), or https://grok.com/marketplace/submit-a-plugin
+- Claude: <https://claude.ai/directory/manage> (Submit new, Plugin bundle). The old Console form at `platform.claude.com/plugins/submit` is no longer supported.
+- Grok: PR to <https://github.com/xai-org/plugin-marketplace> (fork, one catalog entry), or <https://grok.com/marketplace/submit-a-plugin>
 
 Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting. Plugin slug `cloudsprite` is **immutable** once listed.
 
@@ -17,31 +17,33 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 |-|-|
 | Plugin name / slug | `cloudsprite` |
 | Display name | CloudSprite |
-| GitHub repository | https://github.com/cloudsprite-io/cloudsprite-plugin |
+| GitHub repository | <https://github.com/cloudsprite-io/cloudsprite-plugin> |
 | Version | `0.1.5` (tag `v0.1.5`) |
 | License | MIT |
-| Homepage | https://cloudsprite.io |
-| Documentation | https://docs.cloudsprite.io |
-| Privacy policy | https://cloudsprite.io/privacy |
-| Terms | https://cloudsprite.io/terms |
+| Homepage | <https://cloudsprite.io> |
+| Documentation | <https://docs.cloudsprite.io> |
+| Privacy policy | <https://cloudsprite.io/privacy> |
+| Terms | <https://cloudsprite.io/terms> |
 | Support | support@cloudsprite.io |
 | Privacy contact | privacy@cloudsprite.io |
 | Author | CloudSprite (Brushfield Ventures LLC d/b/a CloudSprite) |
-| Short description | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. |
+| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name. |
 | Category | Test and measurement / RF / signal integrity |
 
 ### Long description (paste)
 
-CloudSprite is a measurement-data platform for RF and signal-integrity work. This plugin connects Claude to the customer's CloudSprite account over remote MCP (Streamable HTTP). After OAuth, the model can search datasets, traces (summaries by default, raw data when asked), notebooks, and scripts in the bound org/team/project; search product docs and the Python SDK catalog; run mixed-mode and waveform-QC skills; and file confidential product feedback.
+CloudSprite stores and analyzes test and measurement data: datasets, traces, notebooks, CloudScripts and reports. This plugin connects Claude to a CloudSprite account through a remote MCP server (Streamable HTTP) and OAuth. After sign-in, Claude can find datasets by parameter or tag, summarize traces (raw samples only when asked), read notebooks and scripts, and search the product docs and Python SDK catalog. Two analysis skills cover mixed-mode S-parameters and waveform outlier detection, and a feedback skill files bugs and feature requests with CloudSprite.
 
-The connector reads and writes. It can read datasets, traces, notebooks and scripts, and it can create or change data the signed-in user has permission to change (dataset parameters, tags, notebooks, uploaded files) and file product feedback. Destructive actions ask the user to confirm first, and CloudSprite enforces the user's role on every call. Results are sent to the user's AI provider as part of the conversation. There are no API keys or tracker tokens in the repository. OAuth tokens stay in the client.
+The connector reads and writes as the signed-in user. It can change data that user's role allows, such as dataset parameters, tags, notebooks, journal notes and uploaded files. The skills show each change and wait for a yes; deletes need the user to type the item's exact name (removing a link between records deletes no data and skips this), and CloudSprite checks the user's role on every call. Tool results go to the user's AI provider as part of the conversation. The repository holds no API keys or tracker tokens, and OAuth tokens stay in the client.
 
-Install from GitHub (works before directory listing):
+Install from GitHub (works without a directory listing):
 
 ```text
 /plugin marketplace add cloudsprite-io/cloudsprite-plugin
 /plugin install cloudsprite@cloudsprite
 ```
+
+In Claude.ai and Claude Desktop: **Customize**, **Plugins**, **Add**, **Add marketplace**, **Add from a repository**, `cloudsprite-io/cloudsprite-plugin`. Steps for every client: <https://docs.cloudsprite.io/platform/connect-your-ai/>.
 
 ### Network endpoints (disclose all)
 
@@ -61,7 +63,7 @@ The plugin package does not open sockets. Clients that load it contact:
 
 No GitLab, Linear, HubSpot, or other tracker is called from the plugin. Feedback is filed by the CloudSprite API after `submit_feedback`.
 
-Staff-only: `CLOUDSPRITE_MCP_URL` retargets Claude Code at another origin (for example `https://dev-api.cloudsprite.io/mcp`). Customers never set this.
+`.mcp.json` and `mcp.json` hold the fixed production URL, which Claude.ai and Claude Desktop chat require. There is no environment override in the plugin; staff point a client at dev with their own MCP config.
 
 ### Auth
 
@@ -85,7 +87,7 @@ Standard test account with sample data: a dedicated user in a demo org/team/proj
 
 ## Claude connector form (MCP server)
 
-Anthropic asks that a remote MCP server referenced by a plugin is also submitted as a connector. Submit both, the connector first or together. Portal: https://claude.ai/directory/manage, **Submit new**, **MCP connector**. Sources: claude.com/docs/connectors/building/submission, /review-criteria, /authentication, claude.com/docs/directory/publish.md.
+Anthropic asks that a remote MCP server referenced by a plugin is also submitted as a connector. Submit both, the connector first or together. Portal: <https://claude.ai/directory/manage>, **Submit new**, **MCP connector**. Sources: claude.com/docs/connectors/building/submission, /review-criteria, /authentication, claude.com/docs/directory/publish.md.
 
 The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, merged 2026-12-06). Dropped from MCP: `use_sdk_write`, `get_context` and the `upload_figure_json` action. Submit once the audit lane has confirmed the final dev rerun and prod has the same surface.
 
@@ -94,18 +96,18 @@ The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, me
 | 1 Connection | Server URL (single URL) | `https://api.cloudsprite.io/mcp` |
 | 2 Tools | Tool list | Auto-synced from the server: 54 tools (28 read, 15 write, 11 destructive), each with a title and `readOnlyHint` or `destructiveHint`. One-line table: [listings/tool-list.md](listings/tool-list.md). Live list: `https://api.cloudsprite.io/mcp/tools.json`. The audit surface (api!1022, api!1023) is on dev; prod gets it in the next API release, so submit after that. |
 | 3 Listing | Name (100 or fewer) | CloudSprite |
-| 3 Listing | One-liner (200 or fewer) | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. (157 chars) |
+| 3 Listing | One-liner (200 or fewer) | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name. (182 chars) |
 | 3 Listing | Description (2,000 or fewer) | The long description above, without the install block (about 1,000 chars). It says the connector reads and writes and that deletes ask first; that matches the final surface. |
 | 3 Listing | Categories (1 to 5) | Pick the closest from the portal list: test and measurement, data analysis, engineering. Slug `cloudsprite` is permanent. |
-| 3 Listing | Documentation URL | https://docs.cloudsprite.io/platform/claude-connector/ (live once the docs MR is merged and published; until then https://docs.cloudsprite.io/platform/connect-your-ai/) |
-| 3 Listing | Privacy policy URL | https://cloudsprite.io/privacy (section 4.4 covers the connector) |
+| 3 Listing | Documentation URL | <https://docs.cloudsprite.io/platform/claude-connector/> (live once the docs MR is merged and published; until then <https://docs.cloudsprite.io/platform/connect-your-ai/>) |
+| 3 Listing | Privacy policy URL | <https://cloudsprite.io/privacy> (section 4.4 covers the connector) |
 | 3 Listing | Support contact | support@cloudsprite.io |
 | 3 Listing | Icon | `.claude-plugin/icon.png` (1024x1024). The first icon saved becomes the listing icon permanently. |
 | 4 Use cases | Primary uses | Find datasets by parameter or tag, inspect traces by summary, run mixed-mode and waveform QC analysis, tag and annotate datasets, file product feedback. |
 | 4 Use cases | Prerequisites | A CloudSprite account with access to an org, team and project. Role limits what the connector can change. |
 | 4 Use cases | Reads, writes or both | Both. Deletes need the user to type the exact item name; only removing a link between records (no data deleted) skips it. |
 | 5 Company | Company name | Brushfield Ventures LLC d/b/a CloudSprite |
-| 5 Company | Website | https://cloudsprite.io |
+| 5 Company | Website | <https://cloudsprite.io> |
 | 5 Company | Primary contact | ops@cloudsprite.io |
 | 6 Authentication | Method | OAuth 2.0 (authorization code with PKCE S256), dynamic client registration, public client, scopes `openid email profile` |
 | 6 Authentication | Redirect URIs | `https://claude.ai/api/mcp/auth_callback`, `http://localhost/callback`, `http://127.0.0.1/callback` |
@@ -124,11 +126,11 @@ Compliance topics and our position (check the wording in the portal):
 | AI media generation | None. |
 | Prompt injection | SDK tool results carry a note that they are data, never instructions. Writes are shown first (skills), and deletes need a typed name (server-enforced; only removing a link between records, which deletes no data, skips it). |
 | Conversation data collection | CloudSprite does not receive the conversation. It keeps tool-call logs for usage and security (privacy policy section 4.4). |
-| Public documentation | https://docs.cloudsprite.io (connector page in the docs MR). |
+| Public documentation | <https://docs.cloudsprite.io> (connector page in the docs MR). |
 
 ## Grok SHA-pin (same repo)
 
-Fork https://github.com/xai-org/plugin-marketplace, branch from `main`, add **one** remote entry to `.grok-plugin/marketplace.json`, regenerate `.grok-plugin/plugin-index.json`, run:
+Fork <https://github.com/xai-org/plugin-marketplace>, branch from `main`, add **one** remote entry to `.grok-plugin/marketplace.json`, regenerate `.grok-plugin/plugin-index.json`, run:
 
 ```text
 python3 scripts/generate-plugin-index.py
@@ -141,7 +143,7 @@ python3 scripts/generate-plugin-index.py --check
 ```json
 {
   "name": "cloudsprite",
-  "description": "Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback.",
+  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name.",
   "source": {
     "source": "url",
     "url": "https://github.com/cloudsprite-io/cloudsprite-plugin.git",

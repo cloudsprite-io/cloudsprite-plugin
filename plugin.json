@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "cloudsprite",
   "version": "0.1.5",
-  "description": "CloudSprite measurement data, product docs, and feedback for Claude, Grok, and Agent Plugins clients",
+  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name.",
   "author": {
     "name": "CloudSprite",
     "url": "https://cloudsprite.io"

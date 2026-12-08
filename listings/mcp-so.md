@@ -1,19 +1,19 @@
 # mcp.so submission
 
-Form: https://mcp.so/submit
+Form: <https://mcp.so/submit>
 
 Do **not** submit until the prod promote gate is green. Do **not** pay the $39
-“publish immediately” upsell unless a human explicitly wants featured placement.
+“publish immediately” option unless a human asks for featured placement.
 
 ## Form answers
 
 | Field | Value |
 |-|-|
-| Repository URL | https://github.com/cloudsprite-io/cloudsprite-plugin |
+| Repository URL | <https://github.com/cloudsprite-io/cloudsprite-plugin> |
 | Name | CloudSprite |
-| Short description | Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback. |
-| Homepage | https://cloudsprite.io |
-| Documentation | https://docs.cloudsprite.io/platform/connect-your-ai/ |
+| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name. |
+| Homepage | <https://cloudsprite.io> |
+| Documentation | <https://docs.cloudsprite.io/platform/connect-your-ai/> |
 | License | MIT |
 | Transport | Streamable HTTP |
 | MCP URL | `https://api.cloudsprite.io/mcp` |
@@ -32,4 +32,4 @@ Config snippet to paste if the form asks:
 }
 ```
 
-If the form only wants a GitHub URL, that is enough — they scrape the README.
+If the form only wants a GitHub URL, that is enough: mcp.so reads the README.

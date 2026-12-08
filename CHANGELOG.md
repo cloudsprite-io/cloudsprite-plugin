@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+- `.mcp.json` uses the fixed URL `https://api.cloudsprite.io/mcp`. Claude.ai and Claude Desktop chat load only a remote MCP server with a fixed URL; the `CLOUDSPRITE_MCP_URL` override is gone.
+- README, skills, listings and manifest descriptions rewritten and linted with Vale (style from the CloudSprite docs); install steps follow docs.cloudsprite.io. The feedback command is `/cloudsprite:feedback`.
+- Vale job on pull requests (`.github/workflows/vale.yml`).
+
 ## 0.1.5
 
 - Skills match the final 54-tool MCP surface: removed `use_sdk_write` (writes go through the `*_write` tools); `datasets_write` `create_dataset` needs a description.
