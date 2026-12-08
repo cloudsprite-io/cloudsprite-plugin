@@ -60,7 +60,7 @@ Do not fetch or paste raw sample arrays unless the user asks for them
 This plugin can write. Changes run as the signed-in user.
 
 1. **Show first.** Run the read that finds the target datasets, list them
-   (name + id), and say exactly what will change (for example "add tag
+   (name + id), and say exactly what changes (for example "add tag
    `needs-review` to 12 datasets").
 2. **Ask.** Wait for an explicit yes. A vague request such as "clean these up"
    gets a proposal, not a call.

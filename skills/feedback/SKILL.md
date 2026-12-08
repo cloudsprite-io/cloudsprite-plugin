@@ -1,27 +1,28 @@
 ---
 name: feedback
 description: >
-  File a bug, feature request, or other product note with CloudSprite.
-  Use when the user says /feedback, reports something broken, or asks for a
-  product capability. Confirm the text, then call MCP submit_feedback.
-  Do not open GitLab, Linear, or email. Identity comes from the signed-in MCP session.
+  File a bug, feature request or other product note with CloudSprite. Use
+  when the user runs the feedback command, asks to send feedback, reports
+  something broken in CloudSprite, or asks for a product capability. Confirm
+  the text, then call the MCP tool `submit_feedback`. Do not open GitLab,
+  Linear or email. Identity comes from the signed-in MCP session.
 ---
 
 # CloudSprite feedback
 
 Customers file bugs and feature requests from this plugin. You confirm the
-text, then call the CloudSprite MCP tool `submit_feedback`. CloudSprite files
-it on the server. **Do not** call GitLab, Linear, HubSpot, or any webhook
-from the client. There is no tracker token in this plugin.
+text, then call the CloudSprite MCP tool `submit_feedback`, and CloudSprite
+files it on the server. **Do not** call GitLab, Linear, HubSpot or any webhook
+from the client. This plugin holds no tracker token.
 
 ## When to use
 
-- User runs `/feedback`
+- User runs `/cloudsprite:feedback` or asks to send feedback
 - User says something is broken in CloudSprite
 - User wants a product feature or a change to existing behavior
 
-Do **not** use this for dataset/notebook/script edits. Feedback does not
-mutate customer data.
+Do **not** use this for dataset, notebook or script edits. Feedback does not
+change customer data.
 
 ## Flow
 
@@ -32,9 +33,9 @@ mutate customer data.
    the user CloudSprite MCP feedback is not live yet and stop. Do not invent
    a GitLab URL or ask them to email a ticket.
 3. **Draft.** Infer `kind`:
-   - `bug` — something does not work as expected
-   - `feature` — a capability they want
-   - `other` — neither of the above
+   - `bug`: something does not work as expected
+   - `feature`: a capability they want
+   - `other`: neither of the above
 4. **Confirm.** Show the proposed `kind`, optional `title`, and `body`
    (markdown). Wait for the user to accept or edit. Do not call the tool
    until they confirm.
@@ -47,9 +48,9 @@ mutate customer data.
    - `body`: markdown (required)
    - `title`: optional short summary
 7. **Result.** If the tool returns an issue id, tell the user it was filed
-   (include the id). Do not promise a public URL — the sink is private.
-   If the tool errors (unauthenticated, rate limit, 401/403), relay the
-   error honestly and stop.
+   (include the id). Do not promise a public URL: the tracker is private.
+   If the tool returns an error (unauthenticated, rate limit, 401 or 403),
+   relay the error and stop.
 
 ## Tool arguments
 

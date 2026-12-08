@@ -1,18 +1,18 @@
 ---
 name: platform-howtos
 description: >
-  How to use CloudSprite from this plugin: sign in, set org/team/project
-  scope, search and change datasets (writes are shown first; deletes need
-  typed confirmation), search product docs, and file feedback. Use when the
-  user is new to the plugin, asks how CloudSprite works, or hits auth/scope
-  errors.
+  How to use CloudSprite from this plugin: sign in, set organization, team
+  and project scope, search and change datasets (writes are shown first;
+  deletes need typed confirmation), search product docs and file feedback.
+  Use when the user is new to the plugin, asks how CloudSprite works, or hits
+  sign-in or scope errors.
 ---
 
 # CloudSprite from the assistant
 
-This plugin is the customer assistant for CloudSprite. You act as the
-**signed-in user**. Tools run with their permissions. You never get a
-CloudSprite API key from this repo.
+This plugin connects the assistant to CloudSprite. You act as the
+**signed-in user**, and tools run with that user's permissions. The plugin
+contains no CloudSprite API key.
 
 ## 1. Sign in
 
@@ -31,13 +31,14 @@ If tools fail with **401** or "unauthorized":
 
 ## 2. Set scope
 
-CloudSprite data is org → team → project. Bind scope before searching.
+CloudSprite data is organized as organization, team, then project. Set scope
+before searching.
 
 Typical order:
 
-1. `whoami` or `get_scope` — see the current user and bound org/team/project
-2. `list_orgs` / `list_teams` / `list_projects` — only what they can see
-3. `set_scope` — org, team, and project the rest of the session should use
+1. `whoami` or `get_scope`: the current user and the scope already set
+2. `list_orgs`, `list_teams`, `list_projects`: only what the user can see
+3. `set_scope`: the organization, team and project for the rest of the session
 
 If a tool returns a permission error, relay it. Do not retry against
 another tenant.
@@ -71,7 +72,7 @@ Prefer `get_trace_summary` over raw samples: statistics, not arrays. Fetch
 raw data (`get_trace_data`) only when the user asks.
 
 **Writes.** This plugin can create and change data as the signed-in user.
-Before any write, say what will change and wait for a yes. PUT/PATCH writes
+Before any write, say what changes and wait for a yes. PUT/PATCH writes
 overwrite existing values and clients mark them destructive: quote old and new.
 **Deletes** (`*_delete`) need
 `confirm_name`: the exact title or slug, typed by the user. Never fill it in
@@ -90,15 +91,15 @@ say the docs index is not live yet.
 
 ## 5. Feedback
 
-Bugs and feature requests: follow the `feedback` skill (`/feedback`).
-Confirm the text, then `submit_feedback` (this writes a feedback record). Do not file GitLab issues from
-the client.
+Bugs and feature requests: follow the `feedback` skill
+(`/cloudsprite:feedback`). Confirm the text, then call `submit_feedback`
+(this writes a feedback record). Do not file GitLab issues from the client.
 
 ## 6. Safety
 
 - No credentials, tokens, or raw waveforms in the conversation.
 - Summaries and ids, not bulk dumps. Tool results go to the user's AI
   provider as part of the conversation.
-- RBAC denials are real — quote them, do not work around them.
+- Role denials are real: quote them, do not work around them.
 - You are not a CloudSprite employee runbook. Do not mention internal
   review agents, Linear, finance, or staff-only tools.
