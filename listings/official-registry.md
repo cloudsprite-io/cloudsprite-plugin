@@ -10,7 +10,7 @@ Packet: [server.json](server.json)
 - Remote: Streamable HTTP `https://api.cloudsprite.io/mcp`
 - Version: `0.1.5` is next (live is 0.1.4; bump with `plugin.json` on the next tagged plugin release)
 
-Remote-only entries do **not** need an npm package. Do not add `headers` for an API key — clients must use OAuth discovery.
+Remote-only entries do **not** need an npm package. Do not add `headers` for an API key; clients must use OAuth discovery.
 
 Optional later: DNS namespace `io.cloudsprite/mcp` after proving `cloudsprite.io` (TXT `_mcp-server-name.cloudsprite.io` or whatever `mcp-publisher login dns` prints). GitHub namespace is enough for the first publish.
 

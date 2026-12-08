@@ -1,0 +1,6 @@
+extends: existence
+message: "Drop the 'whether you're X or Y' opener. Name the reader's task."
+level: error
+ignorecase: true
+tokens:
+  - 'whether you(?:''re| are) [^.?!]{1,80}? or'

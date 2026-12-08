@@ -1,0 +1,72 @@
+# Sentence-case headings with CloudSprite product and vendor names as
+# exceptions. Self-contained; if you also use the Google package, set
+# Google.Headings = NO so the two do not double-report.
+extends: capitalization
+message: "'%s' should use sentence-style capitalization."
+link: "https://developers.google.com/style/capitalization#capitalization-in-titles-and-headings"
+level: warning
+scope: heading
+match: $sentence
+exceptions:
+  - API
+  - APIs
+  - AWS
+  - Claude
+  - Claude Code
+  - Claude Desktop
+  - Claude.ai
+  - CLI
+  - CloudScript
+  - CloudScripts
+  - CloudSprite
+  - CMRR
+  - Codex
+  - Copilot
+  - CSV
+  - Cursor
+  - Desktop
+  - Docker
+  - GitHub
+  - GitLab
+  - Grok
+  - HDF5
+  - I
+  - JSON
+  - Jupyter
+  - Keysight
+  - MCP
+  - Mira
+  - MXO4
+  - OAuth
+  - PyVISA
+  - Python
+  - QC
+  - Rohde
+  - S3
+  - SCPI
+  - SDK
+  - SDD
+  - SCC
+  - SDC
+  - SCD
+  - Schwarz
+  - Tektronix
+  - Touchstone
+  - URL
+  - URLs
+  - VISA
+  - VNA
+  - VS Code
+  - Bockelman
+  - dB
+  - Pearson
+  - S11
+  - S12
+  - S21
+  - S22
+  - S2P
+  - S4P
+  - SDD11
+  - SDD21
+  - SCC21
+  - Z0

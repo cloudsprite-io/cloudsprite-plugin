@@ -2,7 +2,7 @@
 
 Previous PR #453 was closed unreviewed on 2026-09-30 (queue, not a rejection); open a fresh one. Wait until the SHA below points at the released version.
 
-Fork https://github.com/xai-org/plugin-marketplace, branch from `main`, add
+Fork <https://github.com/xai-org/plugin-marketplace>, branch from `main`, add
 **one** remote entry (do not vendor files under `external_plugins/`).
 
 Prod MCP OAuth is live (2026-08-31): discovery at
@@ -36,7 +36,7 @@ PR title: `Add CloudSprite plugin (remote SHA pin)`
 PR body: say the plugin reads and writes CloudSprite data with the signed-in user's permissions (destructive actions ask for confirmation), and that the server advertises dynamic client registration so Grok Build can sign in. Link a short demo recording.
 
 Do not use a personal-account `source.url`. Do not pin `main` or tag `v0.1.3`
-as the SHA — pin the commit.
+as the SHA; pin the commit.
 
 Grok token storage: CLI `mcp doctor` returns `AuthorizationRequired` until the
 user signs in via TUI `/mcps` then `i`. Tokens are written to

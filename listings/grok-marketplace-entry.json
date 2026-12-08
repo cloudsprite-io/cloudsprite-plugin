@@ -1,6 +1,6 @@
 {
   "name": "cloudsprite",
-  "description": "Talk to CloudSprite as the signed-in user: search and read datasets and docs, change data your role allows (deletes ask first), set scope, and file feedback.",
+  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name.",
   "category": "development",
   "source": {
     "source": "url",

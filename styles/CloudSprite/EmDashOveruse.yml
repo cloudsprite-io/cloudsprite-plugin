@@ -1,0 +1,8 @@
+# One em dash per paragraph at most. A colon, comma, parentheses or a new
+# sentence usually reads better.
+extends: occurrence
+message: "More than one em dash in this paragraph. Use a full stop, colon or comma."
+level: error
+scope: paragraph
+max: 1
+token: '—'

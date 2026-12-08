@@ -1,53 +1,30 @@
 # CloudSprite plugin
 
-Public plugin for [CloudSprite](https://cloudsprite.io). One repo, one plugin slug (`cloudsprite`), for Claude Code, Grok Build, and [Agent Plugins](https://agent-plugins.org/specification) clients (Cursor, GitHub Copilot, VS Code, Codex, and others).
+The public plugin for [CloudSprite](https://cloudsprite.io), the test and measurement data platform. It connects your AI assistant to your CloudSprite account through a remote MCP server and adds five skills that tell the assistant how to use it. One repository and one plugin slug (`cloudsprite`) serve Claude Code, Claude.ai, Claude Desktop, Grok Build and [Agent Plugins](https://agent-plugins.org/specification) clients such as Cursor, GitHub Copilot, VS Code and Codex.
 
-The plugin talks to **production** CloudSprite over remote MCP. There are no API keys, GitLab tokens, Linear tokens, or other secrets in this repository. OAuth tokens stay in the **client**.
+You sign in with your CloudSprite account (OAuth). This repository holds no API keys or other secrets, and your client keeps the tokens.
 
-Plugin `name` is `cloudsprite` and is immutable once a marketplace lists it. The GitHub org is `cloudsprite-io` because `cloudsprite` was already taken on GitHub.
+## Install
 
-## Connect your AI to CloudSprite
+Every client has its steps on [Connect your AI to CloudSprite](https://docs.cloudsprite.io/platform/connect-your-ai/).
 
-Full per-client steps: [Connect your AI to CloudSprite](https://docs.cloudsprite.io/platform/connect-your-ai/).
-
-There is no API key in this repo and none in chat. Sign in with the same CloudSprite account you use in the browser.
-
-| What | Value |
-|-|-|
-| MCP URL | `https://api.cloudsprite.io/mcp` |
-| Transport | Streamable HTTP |
-| OAuth discovery | `https://api.cloudsprite.io/.well-known/oauth-authorization-server` |
-| Plugin slug | `cloudsprite` (fixed) |
-
-### How do I connect Claude Code to CloudSprite?
+**Claude Code**
 
 ```text
 /plugin marketplace add cloudsprite-io/cloudsprite-plugin
 /plugin install cloudsprite@cloudsprite
 ```
 
-Enable the `cloudsprite` plugin if it is not already on. On first tool use, complete the browser sign-in.
+Enable the `cloudsprite` plugin if it is off. The first tool call opens a browser; sign in with your CloudSprite account.
 
-### How do I connect Cursor, GitHub Copilot, VS Code, or Codex to CloudSprite?
+**Claude.ai and Claude Desktop**
 
-This repo is an [Agent Plugins 1.0](https://agent-plugins.org/specification) package: root `plugin.json`, `mcp.json`, and `skills/`.
+1. Open **Customize** in the left sidebar, then the **Plugins** tab.
+2. Click **Add**, then **Add marketplace**, then **Add from a repository**, and enter `cloudsprite-io/cloudsprite-plugin`.
+3. In **Discover**, select CloudSprite and click **Add**.
+4. Under **Connectors**, connect CloudSprite and sign in with your CloudSprite account.
 
-1. Clone this repository (or add `cloudsprite-io/cloudsprite-plugin` as the plugin source if your client accepts a git URL).
-2. Load it as an Agent Plugin. In Cursor, a local checkout under `~/.cursor/plugins/local/cloudsprite` is enough.
-3. Enable the plugin and complete OAuth when the client prompts.
-
-If the client cannot load Agent Plugins, add a remote MCP server instead (same URL and OAuth as [any MCP client](#how-do-i-connect-any-mcp-client-to-cloudsprite)).
-
-### How do I connect Grok to CloudSprite?
-
-```text
-grok plugin marketplace add cloudsprite-io/cloudsprite-plugin
-grok plugin install cloudsprite --trust
-```
-
-Official listing on xAI’s marketplace is separate and not required for this install. Maintainer catalog notes: [DIRECTORY.md](DIRECTORY.md).
-
-### How do I connect any MCP client to CloudSprite?
+**Cursor, GitHub Copilot, VS Code, Codex, Grok or any MCP client:** see the [docs page](https://docs.cloudsprite.io/platform/connect-your-ai/). A client without plugin support can add the MCP server directly:
 
 | Setting | Value |
 |-|-|
@@ -55,89 +32,66 @@ Official listing on xAI’s marketplace is separate and not required for this in
 | Transport | Streamable HTTP |
 | OAuth discovery | `https://api.cloudsprite.io/.well-known/oauth-authorization-server` |
 
-The client must discover authorization, token, and JWKS URLs from that metadata. Do not hard-code those hosts, and do not put a client secret or API key in the config.
+ChatGPT is not supported yet: its OAuth redirect is not registered, so sign-in fails.
 
-```json
-{
-  "mcpServers": {
-    "cloudsprite": {
-      "type": "streamable-http",
-      "url": "https://api.cloudsprite.io/mcp"
-    }
-  }
-}
-```
+After you connect, ask the assistant to call `set_scope` with your organization, team and project. Search and tools stay inside that scope.
 
-Some clients use `"type": "http"` or a bare `"url"` field for the same remote server.
+## What the assistant can do
 
-### How do I connect ChatGPT to CloudSprite?
+The assistant acts as you, with your CloudSprite role:
 
-ChatGPT connectors are **coming soon**. Do not add CloudSprite as a ChatGPT custom connector yet — that OAuth redirect is not registered. Use Claude Code, Cursor, Copilot, Codex, Grok, or a generic MCP client today.
+- **Read:** your organizations, teams and projects; datasets, trace summaries, notebooks and scripts; product docs and the Python SDK catalog.
+- **Write:** change data your role allows, such as dataset parameters, tags, notebooks, journal notes and uploaded files, and file product feedback.
+- **Delete:** only after you type the exact name of the item. Removing a link between records deletes no data and does not ask.
 
-## What it does
-
-After you sign in and set scope, the model can act as you, with your CloudSprite permissions:
-
-- **Read:** org / team / project context (`whoami`, `get_scope`, `list_orgs`, `list_teams`, `list_projects`), datasets, traces (summaries by default), notebooks and scripts, product docs and the SDK catalog (`search_knowledge`, `search_sdk`).
-- **Write:** create and change data you have permission to change, such as dataset parameters, tags, notebooks and uploaded files, and file product feedback (`submit_feedback`).
-- **Scope:** `set_scope` changes which org, team and project the session uses. It does not change any stored data.
-
-Deletes require you to type the exact name of the item before they run; only removing a link between records (no data deleted) skips it. The skills tell the model to show you what will change before any write. CloudSprite enforces your role on every call: the assistant cannot do anything you could not do in the app. Anything it reads is sent to your AI provider as part of the conversation; see [Privacy](https://cloudsprite.io/privacy).
-
-## MCP URL
-
-Production (the only URL customers use):
-
-```text
-https://api.cloudsprite.io/mcp
-```
-
-Transport: MCP Streamable HTTP. No `Authorization` header is stored in the plugin. The client discovers OAuth from the MCP origin and holds the tokens. There is no environment picker in the plugin UI.
-
-A 401 from `/mcp` before OAuth is live is expected. The plugin should fail with a clear auth error, not hang.
-
-Claude Code honors `CLOUDSPRITE_MCP_URL` if the client process has it set (`${CLOUDSPRITE_MCP_URL:-https://api.cloudsprite.io/mcp}` in `.mcp.json`). The GUI app reads `~/.claude/settings.json` `"env"`, not your shell profile. Portable `mcp.json` is a literal production URL (no interpolation). Do not commit a `.env` here.
+The skills tell the assistant to show you each change and wait for a yes before it writes. CloudSprite checks your role on every call, so the assistant cannot do anything you could not do in the web app. Tool results go to your AI provider as part of the conversation; see the [privacy policy](https://cloudsprite.io/privacy).
 
 ## Skills
 
-| Skill | Slash | Purpose |
-|-|-|-|
-| `feedback` | `/feedback` | Confirm text, then call MCP `submit_feedback` |
-| `platform-howtos` | `/platform-howtos` | Sign-in, scope, and how to use CloudSprite from the assistant |
-| `datasets` | `/datasets` | Find datasets, parameters, tags, and notebooks; change them with confirmation |
-| `mixed-mode-analysis` | `/mixed-mode-analysis` | Differential / common-mode S-parameters from 2-port pairs |
-| `waveform-correlation` | `/waveform-correlation` | Pairwise Pearson QC across repeated traces |
+| Skill | Use it to |
+|-|-|
+| `platform-howtos` | Sign in, set scope, and learn which tool does what |
+| `datasets` | Find datasets by parameter or tag and change them after you confirm |
+| `mixed-mode-analysis` | Compute differential and common-mode S-parameters from 2-port files |
+| `waveform-correlation` | Flag outlier traces with pairwise Pearson correlation |
+| `feedback` | File a bug or feature request with CloudSprite (`/cloudsprite:feedback`) |
+
+In Claude Code, run a skill as `/cloudsprite:<skill>`. In chat the assistant picks a skill when your request matches it.
 
 ## Network endpoints
 
-The plugin package does not open sockets itself. **Clients** that load it will contact:
+The plugin opens no connections itself. A client that loads it contacts:
 
-| URL | Why |
+| URL | Purpose |
 |-|-|
-| `https://api.cloudsprite.io/mcp` | MCP Streamable HTTP (tools) |
-| `https://api.cloudsprite.io/.well-known/oauth-authorization-server` | OAuth 2.1 authorization-server metadata |
-| `https://api.cloudsprite.io/.well-known/oauth-protected-resource` | OAuth protected-resource metadata (if advertised) |
-| Authorization, token, revocation, and JWKS URLs from that metadata | Cognito Hosted UI PKCE. Hosts are **not** hardcoded here; they come from discovery. |
+| `https://api.cloudsprite.io/mcp` | MCP tools (Streamable HTTP) |
+| `https://api.cloudsprite.io/.well-known/oauth-authorization-server` | OAuth 2.1 server metadata |
+| `https://api.cloudsprite.io/.well-known/oauth-protected-resource` | OAuth protected-resource metadata |
+| Authorization, token, revocation and JWKS URLs | Taken from the OAuth metadata, not hard-coded |
+| `https://github.com/cloudsprite-io/cloudsprite-plugin` | Plugin install (clone) |
 
-Installing the plugin also clones this GitHub repository (`https://github.com/cloudsprite-io/cloudsprite-plugin`). Tagged releases are `vMAJOR.MINOR.PATCH` matching `plugin.json` `version`.
+The plugin does not call GitLab, Linear, HubSpot or any issue tracker. The CloudSprite API files feedback after the `submit_feedback` tool call.
 
-The plugin does **not** call GitLab, Linear, HubSpot, or any issue tracker. Feedback is filed by the CloudSprite API after `submit_feedback`.
+## Development
 
-If `CLOUDSPRITE_MCP_URL` is set, discovery and token endpoints follow that host instead of `api.cloudsprite.io`.
+- `scripts/audit.sh` checks the file allowlist, manifests, MCP URL and secrets. Maintainers release with `scripts/publish.sh` after the audit passes. Tags are `v` plus the `version` in `plugin.json`.
+- `.mcp.json` and `mcp.json` hold a fixed production URL. Claude.ai and Claude Desktop ignore an MCP server whose URL is not fixed, so do not add variables.
+- Prose lint: the Vale job in `.github/workflows/vale.yml` lints the README, `DIRECTORY.md`, skills and listings. Run it locally with Docker:
+
+  ```text
+  docker run --rm -v "$PWD:/w" -w /w jdkato/vale:v3.30.0 README.md DIRECTORY.md skills listings
+  ```
+
+Directory submission notes: [DIRECTORY.md](DIRECTORY.md).
 
 ## Support
 
-- Product: [https://cloudsprite.io](https://cloudsprite.io)
-- Docs: [https://docs.cloudsprite.io](https://docs.cloudsprite.io)
+- Docs: [docs.cloudsprite.io](https://docs.cloudsprite.io)
 - Email: [support@cloudsprite.io](mailto:support@cloudsprite.io)
-- Privacy: [privacy@cloudsprite.io](mailto:privacy@cloudsprite.io), policy at [cloudsprite.io/privacy](https://cloudsprite.io/privacy)
-
-## Releases
-
-Git tags are `v` + the `version` in `plugin.json` (currently `0.1.5`). Maintainers publish with `scripts/publish.sh` after `scripts/audit.sh` passes. Republishing the same tag is a no-op if `HEAD` still matches; a different tree at the same version fails.
+- Privacy: [privacy@cloudsprite.io](mailto:privacy@cloudsprite.io)
 
 ## License
 
 [MIT](LICENSE). Copyright © 2026 Brushfield Ventures LLC d/b/a CloudSprite.
 
-Product use of CloudSprite remains under the [CloudSprite Terms of Service](https://cloudsprite.io/terms) and [Privacy Policy](https://cloudsprite.io/privacy).
+Use of the CloudSprite service is covered by the [Terms of Service](https://cloudsprite.io/terms) and [Privacy Policy](https://cloudsprite.io/privacy).

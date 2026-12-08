@@ -15,7 +15,7 @@ Simonovich/Bockelman order: 1 = + in, 2 = - in, 3 = + out, 4 = - out. A `pXY` fi
 subset from port X to port Y. The `PN` in each file name is part of the title, **not** a polarity
 code (all four carry it), so the port mapping has to be confirmed with the user, as the prompt expects.
 
-|File|serial|port_pair|lot|
+|File|`serial`|`port_pair`|`lot`|
 |-|-|-|-|
 |`G6_Probe_p13_PN.s2p`|`G6`|`p13`|not set|
 |`G6_Probe_p14_PN.s2p`|`G6`|`p14`|not set|
@@ -26,7 +26,7 @@ code (all four carry it), so the port mapping has to be confirmed with the user,
 
 Single 15 cm 50 ohm line, unit-to-unit variation in length, loss and noise.
 
-|File|serial (optional)|port_pair|lot|Note|
+|File|`serial` (optional)|`port_pair`|`lot`|Note|
 |-|-|-|-|-|
 |`S21_lot15_u01.s2p`|`L15-U01`|not set|`15`|good|
 |`S21_lot15_u02.s2p` to `S21_lot15_u06.s2p`|`L15-U02` to `L15-U06`|not set|`15`|good|

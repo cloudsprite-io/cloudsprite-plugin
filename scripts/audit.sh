@@ -29,10 +29,12 @@ ALLOWLIST = {
     ".claude-plugin/marketplace.json",
     ".claude-plugin/plugin.json",
     ".github/workflows/publish-registry.yml",
+    ".github/workflows/vale.yml",
     ".gitignore",
     ".grok-plugin/marketplace.json",
     ".grok-plugin/plugin.json",
     ".mcp.json",
+    ".vale.ini",
     "DIRECTORY.md",
     "CHANGELOG.md",
     "LICENSE",
@@ -97,11 +99,15 @@ tracked = set(os.popen("git ls-files").read().splitlines())
 untracked = set(
     os.popen("git ls-files --others --exclude-standard").read().splitlines()
 )
+# Vale styles (prose lint config, copied from the docs repo) are allowed as a tree.
+LINT_PREFIX = "styles/"
 on_disk = {p for p in ALLOWLIST if Path(p).is_file()}
 for f in sorted(tracked - ALLOWLIST):
-    err(f"tracked file not on allowlist: {f}")
+    if not f.startswith(LINT_PREFIX):
+        err(f"tracked file not on allowlist: {f}")
 for f in sorted(untracked - ALLOWLIST):
-    err(f"untracked file not on allowlist: {f}")
+    if not f.startswith(LINT_PREFIX):
+        err(f"untracked file not on allowlist: {f}")
 for f in sorted(ALLOWLIST - on_disk):
     err(f"required file missing: {f}")
 
@@ -154,11 +160,14 @@ if url != prod:
 if "${" in json.dumps(mcp):
     err("mcp.json must be a literal URL (no ${} interpolation)")
 
+# Claude.ai and Claude Desktop chat load only a remote MCP server with a fixed
+# URL (claude.com/docs/plugins/platform-support), so no ${} interpolation.
 dot = load(".mcp.json")
 dot_url = (dot.get("mcpServers") or {}).get("cloudsprite", {}).get("url")
-expected = "${CLOUDSPRITE_MCP_URL:-" + prod + "}"
-if dot_url != expected:
-    err(f".mcp.json url must be {expected} (got {dot_url!r})")
+if dot_url != prod:
+    err(f".mcp.json url must be {prod} (got {dot_url!r})")
+if "${" in json.dumps(dot):
+    err(".mcp.json must be a literal URL (no ${} interpolation)")
 
 import re
 SECRET_RE = re.compile(

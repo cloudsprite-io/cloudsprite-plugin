@@ -1,0 +1,24 @@
+# Prose lint (Vale) on the user-visible text: README, DIRECTORY, skills and
+# listings. Styles are committed under styles/ (copied from
+# the CloudSprite docs repo); the image is pinned and nothing is downloaded at run
+# time. Errors fail the job; warnings are reported only.
+name: vale
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  vale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Vale
+        run: >
+          docker run --rm -v "$PWD:/w" -w /w jdkato/vale:v3.30.0
+          --no-wrap README.md DIRECTORY.md skills listings
