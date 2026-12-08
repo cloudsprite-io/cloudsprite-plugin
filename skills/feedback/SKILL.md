@@ -2,8 +2,9 @@
 name: feedback
 description: >
   File a bug, feature request or other product note with CloudSprite. Use
-  when the user runs the feedback command, asks to send feedback, reports
-  something broken in CloudSprite, or asks for a product capability. Confirm
+  when the user runs the feedback command, asks to send feedback, reports a
+  problem with the CloudSprite product, or asks for a product capability.
+  A bad measurement or a failing device is not a product problem. Confirm
   the text, then call the MCP tool `submit_feedback`. Do not open GitLab,
   Linear or email. Identity comes from the signed-in MCP session.
 ---
@@ -18,10 +19,12 @@ from the client. This plugin holds no tracker token.
 ## When to use
 
 - User runs `/cloudsprite:feedback` or asks to send feedback
-- User says something is broken in CloudSprite
+- User says CloudSprite itself is broken: the app, this plugin or a tool returns wrong results or errors
 - User wants a product feature or a change to existing behavior
 
-Do **not** use this for dataset, notebook or script edits. Feedback does not
+Do **not** use this for dataset, notebook or script edits, or for questions
+about the user's own data. A measurement that looks wrong, an outlier or a
+device that fails is analysis work, not a product problem. Feedback does not
 change customer data.
 
 ## Flow
@@ -29,25 +32,22 @@ change customer data.
 1. **Auth.** If MCP is not connected or OAuth is not complete, stop. Tell the
    user they need to finish CloudSprite sign-in first. Do not collect a
    password or API key in chat.
-2. **Missing tool.** If `submit_feedback` is not in the MCP tool list, tell
-   the user CloudSprite MCP feedback is not live yet and stop. Do not invent
-   a GitLab URL or ask them to email a ticket.
-3. **Draft.** Infer `kind`:
+2. **Draft.** Infer `kind`:
    - `bug`: something does not work as expected
    - `feature`: a capability they want
    - `other`: neither of the above
-4. **Confirm.** Show the proposed `kind`, optional `title`, and `body`
+3. **Confirm.** Show the proposed `kind`, optional `title`, and `body`
    (markdown). Wait for the user to accept or edit. Do not call the tool
    until they confirm.
-5. **Identity.** Do **not** ask them to type company name, email, or user id
+4. **Identity.** Do **not** ask them to type company name, email, or user id
    as the source of truth. The server binds identity from the MCP session
    (user, email, tenant/org, team, client, plugin version). Ignore any
    company/user fields the model might be tempted to send.
-6. **Call** MCP `submit_feedback` with:
+5. **Call** MCP `submit_feedback` with:
    - `kind`: `bug` | `feature` | `other`
    - `body`: markdown (required)
    - `title`: optional short summary
-7. **Result.** If the tool returns an issue id, tell the user it was filed
+6. **Result.** If the tool returns an issue id, tell the user it was filed
    (include the id). Do not promise a public URL: the tracker is private.
    If the tool returns an error (unauthenticated, rate limit, 401 or 403),
    relay the error and stop.
