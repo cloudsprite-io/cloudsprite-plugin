@@ -1,0 +1,8 @@
+# The em-dash aside is the commonest machine-prose tic. Flag every one; the
+# team may keep one on purpose.
+extends: existence
+message: "Em dash. Prefer a colon, comma, parentheses or two sentences."
+level: warning
+nonword: true
+tokens:
+  - '—'

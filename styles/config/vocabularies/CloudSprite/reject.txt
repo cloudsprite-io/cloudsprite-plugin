@@ -1,0 +1,25 @@
+(?i)seamless(?:ly)?
+(?i)robust(?:ly|ness)?
+(?i)leverag(?:e|es|ed|ing)
+(?i)powerful
+(?i)effortless(?:ly)?
+(?i)cutting-edge
+(?i)delv(?:e|es|ed|ing)
+(?i)unlock(?:s|ed|ing)?
+(?i)empower(?:s|ed|ing|ment)?
+(?i)elevat(?:e|es|ed|ing)
+(?i)streamlin(?:e|es|ed|ing)
+(?i)game[- ]chang(?:er|ers|ing)
+(?i)revolutioni[sz](?:e|es|ed|ing)
+(?i)revolutionary
+(?i)supercharg(?:e|es|ed|ing)
+(?i)unleash(?:es|ed|ing)?
+(?i)turbocharg(?:e|es|ed|ing)
+(?i)synerg(?:y|ies|istic)
+(?i)holistic(?:ally)?
+(?i)transformative
+(?i)groundbreaking
+(?i)paradigm shift
+(?i)tapestry
+(?i)embark(?:s|ed|ing)?
+(?i)myriad

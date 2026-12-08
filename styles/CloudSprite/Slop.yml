@@ -1,0 +1,26 @@
+# AI-prose and marketing filler phrases. Single banned words live in
+# styles/config/vocabularies/CloudSprite/reject.txt (Vale.Avoid).
+extends: existence
+message: "Cut '%s'. Say what the thing does, with a command or a number."
+level: error
+ignorecase: true
+tokens:
+  - 'in today''s(?: \w+){0,3}'
+  - 'it(?:''s| is) (?:important|worth|crucial|essential) (?:to note|noting|to remember|to mention)'
+  - '(?:we''re|we are) (?:excited|thrilled|delighted|pleased) to'
+  - 'harness the power'
+  - 'take (?:\w+ )?to the next level'
+  - 'a (?:whole )?new level of'
+  - 'look no further'
+  - 'at the end of the day'
+  - 'when it comes to'
+  - 'in the realm of'
+  - 'a testament to'
+  - '(?:the )?(?:world|ever-evolving|fast-paced|rapidly evolving) landscape'
+  - 'plays? a (?:crucial|key|pivotal|vital) role'
+  - 'rest assured'
+  - 'peace of mind'
+  - 'with ease'
+  - 'dive (?:deep )?into'
+  - 'deep dive'
+  - 'let''s (?:dive|explore|take a look|get started)'

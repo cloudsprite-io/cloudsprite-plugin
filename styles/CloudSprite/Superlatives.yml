@@ -1,0 +1,21 @@
+# Marketing superlatives. Replace with a measured number or delete.
+extends: existence
+message: "Unbacked superlative '%s'. Give the number or cut it."
+level: error
+ignorecase: true
+tokens:
+  - 'best-in-class'
+  - 'world-class'
+  - 'industry-leading'
+  - 'market-leading'
+  - 'state-of-the-art'
+  - 'next-generation'
+  - 'unparalleled'
+  - 'unmatched'
+  - 'unrivall?ed'
+  - 'second to none'
+  - 'blazing(?:ly)?[- ]fast'
+  - 'lightning[- ]fast'
+  - 'incredibly'
+  - '(?:the )?most (?:advanced|powerful|complete|comprehensive|intuitive)'
+  - '(?:the )?(?:easiest|fastest|simplest|smartest) way'

@@ -1,0 +1,8 @@
+# Triads of vague qualities ("fast, simple, and secure") pad without saying
+# anything. Lists of concrete things are fine and are not matched.
+extends: existence
+message: "Triad of vague adjectives ('%s'). Keep the one you can back with a fact."
+level: warning
+ignorecase: true
+tokens:
+  - '\b(?:fast|faster|simple|simpler|easy|easier|secure|reliable|scalable|flexible|intuitive|efficient|powerful|robust|seamless|modern|smart|accurate|consistent|transparent|repeatable|clean|elegant),\s(?:\w+\s)?(?:fast|faster|simple|simpler|easy|easier|secure|reliable|scalable|flexible|intuitive|efficient|powerful|robust|seamless|modern|smart|accurate|consistent|transparent|repeatable|clean|elegant),?\s(?:and|or)\s(?:\w+\s)?(?:fast|faster|simple|simpler|easy|easier|secure|reliable|scalable|flexible|intuitive|efficient|powerful|robust|seamless|modern|smart|accurate|consistent|transparent|repeatable|clean|elegant)\b'

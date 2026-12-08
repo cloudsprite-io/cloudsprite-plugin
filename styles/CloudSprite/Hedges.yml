@@ -1,0 +1,16 @@
+extends: existence
+message: "Filler '%s'. Delete it or say what you mean."
+level: warning
+ignorecase: true
+tokens:
+  - 'basically'
+  - 'essentially'
+  - 'actually'
+  - 'really'
+  - 'very'
+  - 'quite'
+  - 'truly'
+  - 'literally'
+  - 'of course'
+  - 'obviously'
+  - 'needless to say'

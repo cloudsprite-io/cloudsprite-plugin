@@ -1,0 +1,13 @@
+# Intros and recaps that delay the task.
+extends: existence
+message: "Throat-clearing ('%s'). Start with the task; end when it's done."
+level: error
+ignorecase: true
+tokens:
+  - 'in this (?:guide|article|page|post|section|tutorial),? (?:we(?:''ll| will)|you(?:''ll| will) learn)'
+  - 'this (?:guide|article|page|tutorial) (?:will )?(?:walks?|takes?) you through'
+  - 'in (?:conclusion|summary)'
+  - 'to (?:sum|wrap) (?:it )?up'
+  - 'happy (?:coding|measuring|testing)'
+  - 'without further ado'
+  - '(?:first|before we begin),? let''s'
