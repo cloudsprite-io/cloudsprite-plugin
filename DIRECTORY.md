@@ -27,7 +27,7 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Support | support@cloudsprite.io |
 | Privacy contact | privacy@cloudsprite.io |
 | Author | CloudSprite (Brushfield Ventures LLC d/b/a CloudSprite) |
-| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name. |
+| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name. |
 | Category | Test and measurement / RF / signal integrity |
 
 ### Long description (paste)
@@ -96,7 +96,7 @@ The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, me
 | 1 Connection | Server URL (single URL) | `https://api.cloudsprite.io/mcp` |
 | 2 Tools | Tool list | Auto-synced from the server: 54 tools (28 read, 15 write, 11 destructive), each with a title and `readOnlyHint` or `destructiveHint`. One-line table: [listings/tool-list.md](listings/tool-list.md). Live list: `https://api.cloudsprite.io/mcp/tools.json`. The audit surface (api!1022, api!1023) is on dev; prod gets it in the next API release, so submit after that. |
 | 3 Listing | Name (100 or fewer) | CloudSprite |
-| 3 Listing | One-liner (200 or fewer) | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name. (182 chars) |
+| 3 Listing | One-liner (200 or fewer) | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name. (198 chars) |
 | 3 Listing | Description (2,000 or fewer) | The long description above, without the install block (about 1,000 chars). It says the connector reads and writes and that deletes ask first; that matches the final surface. |
 | 3 Listing | Categories (1 to 5) | Pick the closest from the portal list: test and measurement, data analysis, engineering. Slug `cloudsprite` is permanent. |
 | 3 Listing | Documentation URL | <https://docs.cloudsprite.io/platform/claude-connector/> (live once the docs MR is merged and published; until then <https://docs.cloudsprite.io/platform/connect-your-ai/>) |
@@ -143,7 +143,7 @@ python3 scripts/generate-plugin-index.py --check
 ```json
 {
   "name": "cloudsprite",
-  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name.",
+  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name.",
   "source": {
     "source": "url",
     "url": "https://github.com/cloudsprite-io/cloudsprite-plugin.git",

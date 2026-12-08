@@ -64,7 +64,7 @@ import json, sys
 sha = sys.argv[1]
 entry = {
     "name": "cloudsprite",
-    "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; deletes need a typed name.",
+    "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name.",
     "source": {
         "source": "url",
         "url": "https://github.com/cloudsprite-io/cloudsprite-plugin.git",
