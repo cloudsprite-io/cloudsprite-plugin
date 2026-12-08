@@ -11,7 +11,7 @@ Do **not** submit until the prod promote gate is green. Do **not** pay the $39
 |-|-|
 | Repository URL | <https://github.com/cloudsprite-io/cloudsprite-plugin> |
 | Name | CloudSprite |
-| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name. |
+| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; every delete asks for the item's name. |
 | Homepage | <https://cloudsprite.io> |
 | Documentation | <https://docs.cloudsprite.io/platform/connect-your-ai/> |
 | License | MIT |

@@ -16,7 +16,7 @@ Do **not** email hello@pulsemcp.com until the prod promote gate is green.
 - Transport: Streamable HTTP
 - Auth: OAuth 2.1 + PKCE (no API key)
 - Display name: CloudSprite
-- Short description: Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name.
+- Short description: Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; every delete asks for the item's name.
 - Docs: <https://docs.cloudsprite.io/platform/connect-your-ai/>
 - Official registry name: `io.github.cloudsprite-io/cloudsprite` ([server.json](server.json))
 

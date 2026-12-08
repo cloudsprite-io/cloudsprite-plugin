@@ -18,7 +18,7 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Plugin name / slug | `cloudsprite` |
 | Display name | CloudSprite |
 | GitHub repository | <https://github.com/cloudsprite-io/cloudsprite-plugin> |
-| Version | `0.1.5` (tag `v0.1.5`) |
+| Version | `0.1.6` (tag `v0.1.6`) |
 | License | MIT |
 | Homepage | <https://cloudsprite.io> |
 | Documentation | <https://docs.cloudsprite.io> |
@@ -27,14 +27,14 @@ Run `claude plugin validate --strict .` and `scripts/audit.sh` before submitting
 | Support | support@cloudsprite.io |
 | Privacy contact | privacy@cloudsprite.io |
 | Author | CloudSprite (Brushfield Ventures LLC d/b/a CloudSprite) |
-| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name. |
+| Short description | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; every delete asks for the item's name. |
 | Category | Test and measurement / RF / signal integrity |
 
 ### Long description (paste)
 
 CloudSprite stores and analyzes test and measurement data: datasets, traces, notebooks, CloudScripts and reports. This plugin connects Claude to a CloudSprite account through a remote MCP server (Streamable HTTP) and OAuth. After sign-in, Claude can find datasets by parameter or tag, summarize traces (raw samples only when asked), read notebooks and scripts, and search the product docs and Python SDK catalog. Two analysis skills cover mixed-mode S-parameters and waveform outlier detection, and a feedback skill files bugs and feature requests with CloudSprite.
 
-The connector reads and writes as the signed-in user. It can change data that user's role allows, such as dataset parameters, tags, notebooks, journal notes and uploaded files. The skills show each change and wait for a yes; deletes need the user to type the item's exact name (removing a link between records deletes no data and skips this), and CloudSprite checks the user's role on every call. Tool results go to the user's AI provider as part of the conversation. The repository holds no API keys or tracker tokens, and OAuth tokens stay in the client.
+The connector reads and writes as the signed-in user. It can change data that user's role allows, such as dataset parameters, tags, notebooks, journal notes and uploaded files. The skills show each change and wait for a yes; every delete, including a move to Trash, needs the user to type the item's exact name (unlinking a device from a dataset deletes no data and skips this), and CloudSprite checks the user's role on every call. Tool results go to the user's AI provider as part of the conversation. The repository holds no API keys or tracker tokens, and OAuth tokens stay in the client.
 
 Install from GitHub (works without a directory listing):
 
@@ -96,7 +96,7 @@ The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, me
 | 1 Connection | Server URL (single URL) | `https://api.cloudsprite.io/mcp` |
 | 2 Tools | Tool list | Auto-synced from the server: 54 tools (28 read, 15 write, 11 destructive), each with a title and `readOnlyHint` or `destructiveHint`. One-line table: [listings/tool-list.md](listings/tool-list.md). Live list: `https://api.cloudsprite.io/mcp/tools.json`. The audit surface (api!1022, api!1023) is on dev; prod gets it in the next API release, so submit after that. |
 | 3 Listing | Name (100 or fewer) | CloudSprite |
-| 3 Listing | One-liner (200 or fewer) | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name. (198 chars) |
+| 3 Listing | One-liner (200 or fewer) | Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; every delete asks for the item's name. (194 chars) |
 | 3 Listing | Description (2,000 or fewer) | The long description above, without the install block (about 1,000 chars). It says the connector reads and writes and that deletes ask first; that matches the final surface. |
 | 3 Listing | Categories (1 to 5) | Pick the closest from the portal list: test and measurement, data analysis, engineering. Slug `cloudsprite` is permanent. |
 | 3 Listing | Documentation URL | <https://docs.cloudsprite.io/platform/claude-connector/> (live once the docs MR is merged and published; until then <https://docs.cloudsprite.io/platform/connect-your-ai/>) |
@@ -105,7 +105,7 @@ The tool surface is final at 54 tools (MCP tool audit, api!1022 and api!1023, me
 | 3 Listing | Icon | `.claude-plugin/icon.png` (1024x1024). The first icon saved becomes the listing icon permanently. |
 | 4 Use cases | Primary uses | Find datasets by parameter or tag, inspect traces by summary, run mixed-mode and waveform QC analysis, tag and annotate datasets, file product feedback. |
 | 4 Use cases | Prerequisites | A CloudSprite account with access to an org, team and project. Role limits what the connector can change. |
-| 4 Use cases | Reads, writes or both | Both. Deletes need the user to type the exact item name; only removing a link between records (no data deleted) skips it. |
+| 4 Use cases | Reads, writes or both | Both. Every delete, including a move to Trash, needs the user to type the exact item name; only unlinking a device from a dataset (no data deleted) skips it. |
 | 5 Company | Company name | Brushfield Ventures LLC d/b/a CloudSprite |
 | 5 Company | Website | <https://cloudsprite.io> |
 | 5 Company | Primary contact | ops@cloudsprite.io |
@@ -124,7 +124,7 @@ Compliance topics and our position (check the wording in the portal):
 | First-party API usage | The MCP server is CloudSprite's own API. |
 | Financial transactions | None. The connector cannot move money. |
 | AI media generation | None. |
-| Prompt injection | SDK tool results carry a note that they are data, never instructions. Writes are shown first (skills), and deletes need a typed name (server-enforced; only removing a link between records, which deletes no data, skips it). |
+| Prompt injection | SDK tool results carry a note that they are data, never instructions. Writes are shown first (skills), and every delete, including a move to Trash, needs a typed name (server-enforced; only unlinking a device from a dataset, which deletes no data, skips it). |
 | Conversation data collection | CloudSprite does not receive the conversation. It keeps tool-call logs for usage and security (privacy policy section 4.4). |
 | Public documentation | <https://docs.cloudsprite.io> (connector page in the docs MR). |
 
@@ -143,7 +143,7 @@ python3 scripts/generate-plugin-index.py --check
 ```json
 {
   "name": "cloudsprite",
-  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name.",
+  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; every delete asks for the item's name.",
   "source": {
     "source": "url",
     "url": "https://github.com/cloudsprite-io/cloudsprite-plugin.git",

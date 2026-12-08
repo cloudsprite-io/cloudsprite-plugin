@@ -39,14 +39,16 @@ skew the reference. Score pairwise, then average only the good traces.
 
 ### 1. Project and trace type
 
-`datasets_read` (`list_datasets`) / `get_dataset` in the bound project. List trace names
-present, then ask which to correlate. If only one type exists
-across the set, use it.
+`search_read` `search_traces` (`project_id`, optionally `q`) in the bound
+project. Trace names come back as `S21_dB` and so on. List the names present,
+then ask which to correlate. If only one type exists across the set, use it.
+`get_dataset` does not list traces.
 
 ### 2. Which datasets
 
 A parameter (batch id), the whole project, or a name pattern. Confirm
-the filter and the count.
+the filter and the count. Filter on the server: `datasets_read`
+`list_datasets` with `param: ["lot:15"]` (`<parameter title>:<value>`) or `q`.
 
 ### 3. X-axis alignment
 
@@ -82,21 +84,67 @@ If **every** trace flags as an outlier, σ is too tight; say so.
 ## CloudSprite (this plugin)
 
 1. `set_scope` to the team/project.
-2. `datasets_read` (`list_datasets`) with the batch/parameter/name filter.
-3. `get_dataset` for ids, names, parameters, trace inventory.
+2. `datasets_read` `list_datasets` with the batch/parameter/name filter. Add
+   `include_parameters` to show each dataset's values.
+3. `search_read` `search_traces` for the trace ids, names and dataset ids to
+   score. `datasets_read` `list_data_files` lists a dataset's files.
 4. `get_trace_summary` for x-range, point count, min, max and mean. That
    is enough to spot a file that differs sharply, **not** enough to compute
    Pearson r (that needs the samples).
 5. For the actual r matrix the user runs local code (NumPy/SciPy) on
    files they already have, or the Python SDK with **their** credentials.
-   Raw arrays are available only if the user asks (`get_trace_data`), and they
-   go to their AI provider. Prefer local files.
-6. To save the average or an outlier notebook, say what you would create
-   (names, parameters, which traces). Only after the user says yes, create
-   the dataset with `datasets_write` (`create_dataset`: `title`,
-   `project_id`, `description`), upload the file with `upload_datafile`, or
-   create the notebook with `notebooks_write`. Never delete or overwrite
-   existing datasets as part of QC.
+   Stored S21 traces are already magnitude in dB, which is what the score
+   needs. `get_trace_data` (`trace_id`, `max_points`) returns decimated samples
+   only when the user asks, and they go to their AI provider. Prefer local
+   files.
+6. Save results only after you show what you would create and the user says
+   yes. Follow the conventions below.
+
+## Publishing conventions
+
+These match the QC steps in the CloudSprite docs.
+
+- **Flag before you average.** Keep outliers in the project. QC never deletes,
+  overwrites or archives datasets.
+- **Tag outliers `outlier`.** Show the list first and wait for a yes. If the
+  tag does not exist, `tags_write` `create_tag` (`team_id`, `name`); then
+  `tags_write` `add_tag_to_dataset` (`dataset_id`, `tag_id`) for each dataset.
+- **Publish the average.** Create the dataset with `datasets_write`
+  `create_dataset` (`title` such as `s21-lot15-average`, `project_id`,
+  `description`). The description is the audit trail: the method (Pearson r,
+  σ, alignment), the source dataset names and ids of the good traces, and the
+  outlier names and ids left out. Set the parameters `qc_sigma` (for example
+  `2`) and the filter you used (for example `lot`) with `datasets_write`
+  `create_parameter_value`.
+- **Upload `.s2p`.** Convert the average from dB to linear
+  (`10 ** (db / 20)`), put it in S21 of a 2-port file and floor the other terms
+  at `1e-10 + 0j` (zero gives `-inf` dB and a blank chart). Send it with
+  `upload_datafile`. CSV makes plain columns, not S-parameter traces.
+- **Notebook: outliers plus the average.** `notebooks_write` `create_notebook`
+  (`title`, `project_id`, `description`) with **no** `primary_dataset_id` (it
+  adds S11, S12 and S22 as well). Add the S21 trace of each outlier dataset and
+  of the average with `notebooks_write` `add_notebook_trace` and
+  `source_trace_id` (from `search_traces`). Do not add every passing trace.
+  Then `notebooks_write` `snapshot_notebook`.
+- **Figure.** If the user wants one, `views_write` `create_figure` (call
+  `views_read` `get_figure_support_matrix` first): the outliers and the average
+  in dB against GHz, each trace labeled, y-range left on auto, title says what
+  it shows ("S21 outliers vs lot 15 average").
+- **Empty result.** If every trace is flagged, or the clean set is empty, do
+  not publish an average. Say σ is too tight or the filter mixed families.
+
+Write the average as a 2-port file (scikit-rf, run locally):
+
+```python
+import numpy as np
+import skrf as rf
+
+# freq_hz and avg_db come from the clean traces after alignment
+s = np.full((len(freq_hz), 2, 2), 1e-10 + 0j)
+s[:, 1, 0] = 10 ** (avg_db / 20)
+net = rf.Network(frequency=rf.Frequency.from_f(freq_hz, unit="Hz"), s=s)
+net.write_touchstone("s21-lot15-average")  # writes s21-lot15-average.s2p
+```
 
 ## Minimum checks
 

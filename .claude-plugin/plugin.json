@@ -2,8 +2,8 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "cloudsprite",
   "displayName": "CloudSprite",
-  "version": "0.1.5",
-  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; permanent deletes ask for the item's name.",
+  "version": "0.1.6",
+  "description": "Search and change your CloudSprite test and measurement data as the signed-in user: datasets, trace summaries, notebooks and docs. Writes follow your role; every delete asks for the item's name.",
   "author": {
     "name": "CloudSprite",
     "url": "https://cloudsprite.io"

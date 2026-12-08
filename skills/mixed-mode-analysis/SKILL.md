@@ -57,9 +57,16 @@ wrong. Always verify mapping **before** arithmetic.
 
 With scope set (`set_scope`):
 
-- `datasets_read` (`list_datasets`) for the four port-pair files (often a
-  shared serial, fixture, or a `mixed_mode`, `port_pair` or `polarity` parameter)
-- `get_dataset` on each for parameters, filenames, and trace inventory
+- `datasets_read` `list_datasets` with `include_parameters` for the four
+  port-pair datasets (often a shared serial, fixture, or a `mixed_mode`,
+  `port_pair` or `polarity` parameter). The rows carry the parameter values.
+- `datasets_read` `list_data_files` (`dataset_id`) on each for the stored file
+  names
+- `search_read` `search_traces` (`project_id`, `q`) for trace names and ids
+
+`get_dataset` returns only the title, description, tags and similar summary
+fields. It has no parameters, file names or traces, so do not rely on it for
+the mapping.
 
 Look for:
 
@@ -155,29 +162,81 @@ in dB can still look right; **phase is wrong**. Use the formulas above.
 ## CloudSprite (this plugin)
 
 1. `set_scope` to the team/project that holds the four files.
-2. `datasets_read` (`list_datasets`) + `get_dataset` to identify the four
-   sources and confirm mapping (filenames, parameters).
+2. `list_datasets` (with `include_parameters`), `list_data_files` and
+   `search_traces` identify the four sources and confirm the mapping (file
+   names, parameters).
 3. `get_trace_summary` for x-range and point count: check that the four
    files share a grid before combining.
-4. `get_trace_summary` does not return samples. If the user needs the
-   actual conversion, run it locally (scikit-rf, files they already have, or
-   the Python SDK with **their** credentials), never a token from this plugin.
-   Raw samples are available only if the user asks (`get_trace_data`), and they
-   go to their AI provider.
-5. To save results back to CloudSprite, say what you would create (dataset
-   name, parameters, notebook). Only after the user says yes, create the
-   dataset with `datasets_write` (`create_dataset`: `title`, `project_id`,
-   `description`), upload the file with `upload_datafile`, or create the
-   notebook with `notebooks_write`. Never delete or overwrite an existing
-   dataset as part of this workflow.
+4. CloudSprite stores each S-parameter as a magnitude trace in dB (`S21_dB`).
+   The conversion needs complex values (magnitude and phase), so run it on the
+   original Touchstone files the user already has, with scikit-rf (below).
+   `get_trace_summary` does not return samples. `get_trace_data` returns
+   decimated samples only when the user asks, and they go to their AI provider.
+   Never use a token from this plugin to fetch more.
+5. To save results back to CloudSprite, say what you would create, then wait
+   for a yes (see "Save the result").
+
+### Compute (local, scikit-rf)
+
+```python
+import numpy as np
+import skrf as rf
+
+# Keys follow the confirmed [output][input] labels
+nets = {k: rf.Network(f"meas_{k}.s2p") for k in ("PP", "PN", "NP", "NN")}
+f = nets["PP"].f
+assert all(np.array_equal(f, n.f) for n in nets.values()), "grids differ"
+s21 = {k: n.s[:, 1, 0] for k, n in nets.items()}  # complex linear
+
+sdd21 = 0.5 * (s21["PP"] - s21["PN"] - s21["NP"] + s21["NN"])
+scc21 = 0.5 * (s21["PP"] + s21["PN"] + s21["NP"] + s21["NN"])
+db = lambda z: 20 * np.log10(np.abs(z))
+cmrr_db = db(sdd21) - db(scc21)
+
+# One .s2p per result: the result in S21, the other terms floored
+s = np.full((len(f), 2, 2), 1e-10 + 0j)
+s[:, 1, 0] = sdd21
+rf.Network(frequency=rf.Frequency.from_f(f, unit="Hz"), s=s).write_touchstone("SDD21")
+```
+
+`write_touchstone("SDD21")` writes `SDD21.s2p`.
+
+### Save the result
+
+Only after the user says yes, and never by deleting or overwriting an existing
+dataset:
+
+1. **Dataset.** `datasets_write` `create_dataset` (`title`, `project_id`,
+   `description`). The description is the audit trail: what was computed
+   (formula and the Simonovich reference), the **source dataset names and ids**,
+   and the **port map** (which file is PP, PN, NP, NN, and the label order).
+   Add `datasets_write` `create_parameter_value` for serial number or lot.
+2. **File.** `upload_datafile` with the `.s2p` text. Send an `.s2p` with the
+   result in S21 and `1e-10` in the other terms, because zero gives `-inf` dB
+   and a blank chart. CSV makes plain columns, not S-parameter traces.
+3. **Notebook, S21 only.** `notebooks_write` `create_notebook` (`title`,
+   `project_id`, `description` with the same audit text), **without**
+   `primary_dataset_id` (it adds S11, S12 and S22 too). Then
+   `notebooks_write` `add_notebook_trace` with `source_trace_id` (found with
+   `search_traces`) for each result S21 trace, and for the S21 trace of each of
+   the four source datasets, so raw and derived curves sit side by side.
+4. **Freeze it.** `notebooks_write` `snapshot_notebook` once the notebook holds
+   the final traces. It freezes their data into the notebook.
+
+### Figures
+
+When the user wants a plot, use `views_write` `create_figure` and call
+`views_read` `get_figure_support_matrix` first. Plot SDD21 and SCC21 in dB
+against frequency in GHz. Label each trace (`SDD21`, `SCC21`). Leave the y-range
+on auto. Title it for what it shows ("SDD21 and SCC21, serial 1042"). Keep it to
+about five traces.
 
 ## Touchstone reminders
 
 - scikit-rf: `network.s[f, 1, 0]` is S21 (0-based)
 - 50 Ω single-ended ↔ 100 Ω differential is the usual VNA/Touchstone
   convention
-- Upload format in the product is `.s2p`, not `.s1p` / CSV, when they
-  publish results
+- Publish results as `.s2p` (result in S21, `1e-10` elsewhere), not CSV
 
 ## Common mistakes
 
@@ -188,3 +247,6 @@ in dB can still look right; **phase is wrong**. Use the formulas above.
 | Dropping the 0.5 | Every mixed-mode formula has it |
 | Assuming `[out][in]` vs `[in][out]` | `PN` can mean opposite paths |
 | Presenting 2-port SDD11 as exact | Call it an approximation; recommend S4P |
+| Zeros in the unused S-parameters of an upload | Use `1e-10`; zero gives `-inf` dB and a blank chart |
+| `primary_dataset_id` on the results notebook | Omit it and add only the S21 traces |
+| Running the formulas on stored dB traces | They have no phase: use the original Touchstone files |

@@ -42,7 +42,7 @@ The assistant acts as you, with your CloudSprite role:
 
 - **Read:** your organizations, teams and projects; datasets, trace summaries, notebooks and scripts; product docs and the Python SDK catalog.
 - **Write:** change data your role allows, such as dataset parameters, tags, notebooks, journal notes and uploaded files, and file product feedback.
-- **Delete:** only after you type the exact name of the item. Removing a link between records deletes no data and does not ask.
+- **Delete:** every delete, including a move to Trash, needs you to type the exact name of the item. Unlinking a device from a dataset deletes no data and does not ask.
 
 The skills tell the assistant to show you each change and wait for a yes before it writes. CloudSprite checks your role on every call, so the assistant cannot do anything you could not do in the web app. Tool results go to your AI provider as part of the conversation; see the [privacy policy](https://cloudsprite.io/privacy).
 
